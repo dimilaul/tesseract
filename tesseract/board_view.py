@@ -78,8 +78,16 @@ class BoardView:
                 corner_on_screen_x = square_j * (square_w + gap_x)
                 corner_on_screen_y = square_i * (square_h + gap_y)
                 self._render_board_square(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
+                if square_i > 0 and self._cell_left_diag_span > 0:
+                    self._render_board_left_diagonal(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
+                if square_j > 0 and self._cell_right_diag_span > 0:
+                    self._render_board_right_diagonal(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
 
     def _render_board_square(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
         raise NotImplementedError("Subclasses must implement the _render_board_square method.")
 
-    
+    def _render_board_left_diagonal(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
+        pass
+
+    def _render_board_right_diagonal(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
+        pass
