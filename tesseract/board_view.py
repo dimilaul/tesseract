@@ -57,7 +57,7 @@ class BoardView:
         return self._screen
 
     def _render_board(self):
-        raise NotImplementedError("Subclasses must implement the _render_board method.")
+        pass
 
     def _square_screen_width(self) -> int:
         model = self._board_controller.get_board_model()

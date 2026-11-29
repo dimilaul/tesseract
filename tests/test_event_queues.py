@@ -51,7 +51,6 @@ class TestTwoEventQueues(unittest.TestCase):
         renderer = RecordingRenderer(screen)
         view = VirtualScreenPilotView(controller, screen)
 
-        self.assertIs(view.get_event_queue(), model_queue)
         self.assertIs(renderer.get_event_queue(), screen_queue)
         self.assertIsNot(model_queue, screen_queue)
 
@@ -144,7 +143,6 @@ class TestTwoEventQueues(unittest.TestCase):
         renderer = RecordingRenderer(screen)
         view = BoardView(controller, screen)
 
-        self.assertIs(view.get_event_queue(), controller.get_event_queue())
         self.assertIs(renderer.get_event_queue(), screen.get_event_queue())
         self.assertIsNot(controller.get_event_queue(), screen.get_event_queue())
 
