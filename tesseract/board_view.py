@@ -56,4 +56,30 @@ class BoardView:
     def get_screen(self)->VirtualTextualScreen:
         return self._screen
 
+    def _render_board(self):
+        raise NotImplementedError("Subclasses must implement the _render_board method.")
 
+    def _square_screen_width(self) -> int:
+        model = self._board_controller.get_board_model()
+        return model.get_size_t() * (self._cell_width + 1) + 1
+
+    def _square_screen_height(self) -> int:
+        model = self._board_controller.get_board_model()
+        return model.get_size_z() * (self._cell_height + 1) + 1
+
+    def _render_board_frame(self):
+        model = self._board_controller.get_board_model()
+        square_w = self._square_screen_width()
+        square_h = self._square_screen_height()
+        gap_x = self._cell_right_diag_span
+        gap_y = self._cell_left_diag_span
+        for square_i in range(0, model.get_height()):
+            for square_j in range(0, model.get_width()):
+                corner_on_screen_x = square_j * (square_w + gap_x)
+                corner_on_screen_y = square_i * (square_h + gap_y)
+                self._render_board_square(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
+
+    def _render_board_square(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
+        raise NotImplementedError("Subclasses must implement the _render_board_square method.")
+
+    

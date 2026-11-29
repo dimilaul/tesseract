@@ -14,6 +14,18 @@ class BoardModel:
         self._size_z = size_z
         self._size_t = size_t
         self._initialize_array()
+
+    def get_width(self)->int:
+        return self._size_x
+
+    def get_height(self)->int:
+        return self._size_y
+
+    def get_size_z(self)->int:
+        return self._size_z
+
+    def get_size_t(self)->int:
+        return self._size_t
         
     def position_to_coordinates(self, position: int)->tuple[int, int, int, int]:
         return (position // 8, position % 8 // 4, position % 4 // 2, position % 2)
