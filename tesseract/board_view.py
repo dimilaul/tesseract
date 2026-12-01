@@ -73,10 +73,15 @@ class BoardView:
         square_h = self._square_screen_height()
         gap_x = self._cell_right_diag_span
         gap_y = self._cell_left_diag_span
-        for square_i in range(0, model.get_height()):
-            for square_j in range(0, model.get_width()):
-                corner_on_screen_x = square_j * (square_w + gap_x)
-                corner_on_screen_y = square_i * (square_h + gap_y)
+        cell_width_with_borders = self._cell_width + 2
+        cell_height_with_borders = self._cell_height + 2
+        square_width = cell_width_with_borders * (self._board_controller.get_board_model().get_size_x() - 1 ) + self._cell_width + 1 
+        square_height = cell_height_with_borders * (self._board_controller.get_board_model().get_size_y() - 1 ) + self._cell_height+ 1 
+        corner00x = ( self._board_controller.get_board_model().get_size_t()  - 1 ) * (self._cell_left_diag_span + square_width)
+        for square_i in range(0, model.get_size_y()):
+            for square_j in range(0, model.get_size_x()):
+                corner_on_screen_x = corner00x + square_j * (square_width + self._cell_right_diag_span)
+                corner_on_screen_y = square_i * (square_height + self._cell_left_diag_span)
                 self._render_board_square(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
                 if square_i > 0 and self._cell_left_diag_span > 0:
                     self._render_board_left_diagonal(square_i, square_j, corner_on_screen_x, corner_on_screen_y)

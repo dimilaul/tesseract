@@ -11,7 +11,7 @@ from tesseract.textual_color import TextualColor
 
 class VirtualScreenPilotModel(BoardModel):
     def __init__(self):
-        super().__init__(3,3,1,1)
+        super().__init__(3, 3, 1, 1)
         self._head = (0, 0, 0, 0)
 
     def can_move_up(self)->bool:
@@ -104,6 +104,10 @@ class VirtualScreenPilotView(BoardView):
                     self._screen.set_cell(x, y, char_value, TextualColor.WHITE, TextualColor.BLACK)
                 else:
                     self._screen.set_cell(x, y, ' ', TextualColor.BLACK, TextualColor.WHITE)
+
+    def _render_cell_value(self, screen_x: int, screen_y: int, value: int):
+        pass
+
 
 def main():
     controller = VirtualScreenPilotController()

@@ -11,7 +11,7 @@ from tesseract.textual_color import TextualColor
 
 class Pilot15Model(BoardModel):
     def __init__(self):
-        super().__init__(4,4,4,4)
+        super().__init__(2, 2, 2, 2)
 
     def can_move_up(self)->bool:
         return False
@@ -113,6 +113,9 @@ class Pilot15View(BoardView):
                     continue
                 ch = self._grid_char(lx, ly, square_w, square_h, step_x, step_y)
                 self._screen.set_cell(sx, sy, ch, TextualColor.BLACK, TextualColor.WHITE)
+
+    def _render_cell_value(self, x: int, y: int, value: int):
+        pass
 
 def main():
     controller = Pilot15Controller()

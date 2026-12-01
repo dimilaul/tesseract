@@ -15,10 +15,10 @@ class BoardModel:
         self._size_t = size_t
         self._initialize_array()
 
-    def get_width(self)->int:
+    def get_size_x(self)->int:
         return self._size_x
 
-    def get_height(self)->int:
+    def get_size_y(self)->int:
         return self._size_y
 
     def get_size_z(self)->int:
