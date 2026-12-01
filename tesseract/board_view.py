@@ -25,6 +25,8 @@ class BoardView:
         self._cell_right_diag_span = cell_right_diag_span
         self._board_controller = board_controller
         self._event_queue = board_controller.get_event_queue()
+        self._gap_x = 0 if self._cell_right_diag_span else 1
+        self._gap_y = 0 if self._cell_left_diag_span else 1
         if self._event_queue is not None:
             self._event_queue.subscribe(self._on_model_changed)
 
@@ -59,34 +61,37 @@ class BoardView:
     def _render_board(self):
         pass
 
+    def get_board_model(self)->BoardModel:
+        return self._board_controller.get_board_model()
+
+
     def _square_screen_width(self) -> int:
-        model = self._board_controller.get_board_model()
-        return model.get_size_t() * (self._cell_width + 1) + 1
+        square_width = (self._cell_width + 1) * self.get_board_model().get_size_x() + 1 
+        return square_width
+    
 
     def _square_screen_height(self) -> int:
-        model = self._board_controller.get_board_model()
-        return model.get_size_z() * (self._cell_height + 1) + 1
+        square_height = (self._cell_height + 1) * self.get_board_model().get_size_y() + 1
+        return square_height
+
+    def _get_corner_00x(self) -> int:
+        corner_00x = (self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_screen_width())
+        return corner_00x
 
     def _render_board_frame(self):
         model = self._board_controller.get_board_model()
         square_w = self._square_screen_width()
         square_h = self._square_screen_height()
-        gap_x = self._cell_right_diag_span
-        gap_y = self._cell_left_diag_span
-        cell_width_with_borders = self._cell_width + 2
-        cell_height_with_borders = self._cell_height + 2
-        square_width = cell_width_with_borders * (self._board_controller.get_board_model().get_size_x() - 1 ) + self._cell_width + 1 
-        square_height = cell_height_with_borders * (self._board_controller.get_board_model().get_size_y() - 1 ) + self._cell_height+ 1 
-        corner00x = ( self._board_controller.get_board_model().get_size_t()  - 1 ) * (self._cell_left_diag_span + square_width)
-        for square_i in range(0, model.get_size_y()):
-            for square_j in range(0, model.get_size_x()):
-                corner_on_screen_x = corner00x + square_j * (square_width + self._cell_right_diag_span)
-                corner_on_screen_y = square_i * (square_height + self._cell_left_diag_span)
-                self._render_board_square(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
-                if square_i > 0 and self._cell_left_diag_span > 0:
-                    self._render_board_left_diagonal(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
-                if square_j > 0 and self._cell_right_diag_span > 0:
-                    self._render_board_right_diagonal(square_i, square_j, corner_on_screen_x, corner_on_screen_y)
+        corner00x = self._get_corner_00x()
+        for square_x in range(0, model.get_size_x()):
+            for square_y in range(0, model.get_size_y()):
+                corner_on_screen_x = corner00x - square_x * (square_w + self._cell_right_diag_span) + square_y * square_w
+                corner_on_screen_y = square_y * (square_h + self._cell_left_diag_span) + square_x * square_h
+                self._render_board_square(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
+                if square_y > 0 and self._cell_left_diag_span > 0:
+                    self._render_board_left_diagonal(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
+                if square_x > 0 and self._cell_right_diag_span > 0:
+                    self._render_board_right_diagonal(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
 
     def _render_board_square(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
         raise NotImplementedError("Subclasses must implement the _render_board_square method.")
