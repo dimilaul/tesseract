@@ -59,6 +59,7 @@ class BoardView:
     def _render_board(self):
         self._screen.clear()
         self._render_board_frame()
+        self._instructions_printout()
 
     def get_board_model(self)->BoardModel:
         return self._board_controller.get_board_model()
@@ -189,3 +190,11 @@ class BoardView:
             square_corner_x += square_x * (square_s + 1)
             square_corner_y += square_y * (square_s + 1)
         return (square_corner_x, square_corner_y)
+
+    def print_on_screen(self, x, y, bg, fg, text):
+        for i in range(0, len(text)):
+            self._screen.set_cell(x + i, y, text[i], bg, fg)
+
+    def _instructions_printout(self):
+        # to be implemented in subclasses
+        pass
