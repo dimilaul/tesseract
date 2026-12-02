@@ -180,6 +180,12 @@ class BoardView:
     def _get_square_corner(self, square_x, square_y):
         corner00x, corner00y = self._get_corner_00()
         square_s = self._square_size()
-        square_corner_x = corner00x + square_x * (square_s + self._cell_right_diag_span) - square_y * (square_s + self._cell_left_diag_span)
-        square_corner_y = corner00y + square_y * (self._cell_left_diag_span + square_s) + square_x * (self._cell_right_diag_span + square_s)
+        square_corner_x = corner00x
+        square_corner_y = corner00y
+        if self._cell_left_diag_span or self._cell_right_diag_span:
+            square_corner_x += square_x * (square_s + self._cell_right_diag_span) - square_y * (square_s + self._cell_left_diag_span)
+            square_corner_y += square_y * (self._cell_left_diag_span + square_s) + square_x * (self._cell_right_diag_span + square_s)
+        else:
+            square_corner_x += square_x * (square_s + 1)
+            square_corner_y += square_y * (square_s + 1)
         return (square_corner_x, square_corner_y)
