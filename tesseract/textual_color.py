@@ -7,6 +7,7 @@ class TextualColor(Enum):
     BLACK = 0
     GREEN = 1
     CYAN = 2
-    RED = 3
-    WHITE = 4
+    GRAY = 3
+    RED = 4
+    WHITE = 5
 

@@ -148,34 +148,34 @@ class BoardView:
         for i in range(1, self._cell_left_diag_span + self._square_size()):
             diag_x = square_corner_x + i
             diag_y = square_corner_y - i
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
 
         for i in range(1, self._cell_left_diag_span + self._square_size()):
             diag_x = square_corner_x + self._square_size() + i 
             diag_y = square_corner_y + self._square_size() - i - 1
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
 
         for i in range(0, self._cell_left_diag_span):
             diag_x = square_corner_x + self._square_size() + i + 1
             diag_y = square_corner_y - i - 1
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
 
 
     def _render_board_right_diagonal(self, square_x: int, square_y: int, square_corner_x: int, square_corner_y: int):
         for i in range(1, self._cell_right_diag_span + self._square_size()):
             diag_x = square_corner_x - i - 1
             diag_y = square_corner_y + self._square_size() - i - 1
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
 
         for i in range(1, self._cell_right_diag_span + self._square_size()):
             diag_x = square_corner_x + self._square_size() - i 
             diag_y = square_corner_y - i
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
 
         for i in range(0, self._cell_right_diag_span):
             diag_x = square_corner_x - i - 1
             diag_y = square_corner_y - i - 1
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
 
     def _get_square_corner(self, square_x, square_y):
         corner00x, corner00y = self._get_corner_00()

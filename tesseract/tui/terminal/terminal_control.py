@@ -11,11 +11,13 @@ class TerminalControl:
     BG_RED = "\033[41m"
     BG_GREEN = "\033[42m"
     BG_CYAN = "\033[46m"
+    BG_GRAY = "\033[48m"
     BG_WHITE = "\033[47m"
     BG_DEFAULT = "\033[49m"
     FG_RED = "\033[31m"
     FG_GREEN = "\033[33m"
     FG_CYAN = "\033[36m"
+    FG_GRAY = "\033[48m"
     FG_WHITE = "\033[37m"
     FG_BLACK = "\033[30m"
     FG_DEFAULT = "\033[39m"
@@ -25,6 +27,7 @@ class TerminalControl:
         TextualColor.BLACK: BG_BLACK,
         TextualColor.GREEN: BG_GREEN,
         TextualColor.CYAN: BG_CYAN,
+        TextualColor.GRAY: BG_CYAN,
         TextualColor.RED: BG_RED,
         TextualColor.WHITE: BG_WHITE,
     }
@@ -33,6 +36,7 @@ class TerminalControl:
         TextualColor.BLACK: FG_BLACK,
         TextualColor.GREEN: FG_GREEN,
         TextualColor.CYAN: FG_CYAN,
+        TextualColor.GRAY: FG_CYAN,
         TextualColor.RED: FG_RED,
         TextualColor.WHITE: FG_WHITE,
     }
