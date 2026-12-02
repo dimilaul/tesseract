@@ -57,7 +57,8 @@ class BoardView:
         return self._screen
 
     def _render_board(self):
-        pass
+        self._screen.clear()
+        self._render_board_frame()
 
     def get_board_model(self)->BoardModel:
         return self._board_controller.get_board_model()
@@ -85,15 +86,96 @@ class BoardView:
                     self._render_board_left_diagonal(square_x, square_y, square_corner_x, square_corner_y)
                 if square_x > 0 and self._cell_right_diag_span > 0:
                     self._render_board_right_diagonal(square_x, square_y, square_corner_x, square_corner_y)
+                for z in range(0, model.get_size_z()):
+                    for t in range(0, model.get_size_t()):
+                        value_x_y_z_t: int = model.get_cell(square_x, square_y, z, t)
+                        screen_position_x = square_corner_x + z * (self._cell_size + 1)
+                        screen_position_y = square_corner_y + t * (self._cell_size + 1)
+                        self._render_cell_value(screen_position_x + 1, screen_position_y + 1, value_x_y_z_t)
 
-    def _render_board_square(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
-        raise NotImplementedError("Subclasses must implement the _render_board_square method.")
+    @staticmethod
+    def _grid_char(
+        lx: int,
+        ly: int,
+        square_w: int,
+        square_h: int,
+        step_x: int,
+        step_y: int,
+    ) -> str:
+        """Return the box-drawing character or space for a cell inside a square."""
+        is_h_border = (ly % step_y == 0)
+        is_v_border = (lx % step_x == 0)
+        if not is_h_border and not is_v_border:
+            return ' '
+        if is_h_border and not is_v_border:
+            return '─'
+        if not is_h_border and is_v_border:
+            return '│'
+        row_pos = 0 if ly == 0 else (2 if ly == square_h - 1 else 1)
+        col_pos = 0 if lx == 0 else (2 if lx == square_w - 1 else 1)
+        return (
+            ('╭', '┬', '╮'),
+            ('├', '┼', '┤'),
+            ('╰', '┴', '╯'),
+        )[row_pos][col_pos]
 
-    def _render_board_left_diagonal(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
-        pass
+    def _render_board_square(
+        self,
+        square_i: int,
+        square_j: int,
+        corner_on_screen_x: int,
+        corner_on_screen_y: int,
+    ) -> None:
+        step_x = self._cell_size + 1
+        step_y = self._cell_size + 1
+        square_s = self._square_size()
+        screen_w = self._screen.get_width()
+        screen_h = self._screen.get_height()
 
-    def _render_board_right_diagonal(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
-        pass
+        for ly in range(square_s):
+            sy = corner_on_screen_y + ly
+            if not (0 <= sy < screen_h):
+                continue
+            for lx in range(square_s):
+                sx = corner_on_screen_x + lx
+                if not (0 <= sx < screen_w):
+                    continue
+                ch = self._grid_char(lx, ly, square_s, square_s, step_x, step_y)
+                self._screen.set_cell(sx, sy, ch, TextualColor.BLACK, TextualColor.WHITE)
+
+
+    def _render_board_left_diagonal(self, square_x: int, square_y: int, square_corner_x: int, square_corner_y: int):
+        for i in range(1, self._cell_left_diag_span + self._square_size()):
+            diag_x = square_corner_x + i
+            diag_y = square_corner_y - i
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+
+        for i in range(1, self._cell_left_diag_span + self._square_size()):
+            diag_x = square_corner_x + self._square_size() + i 
+            diag_y = square_corner_y + self._square_size() - i - 1
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+
+        for i in range(0, self._cell_left_diag_span):
+            diag_x = square_corner_x + self._square_size() + i + 1
+            diag_y = square_corner_y - i - 1
+            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.WHITE)
+
+
+    def _render_board_right_diagonal(self, square_x: int, square_y: int, square_corner_x: int, square_corner_y: int):
+        for i in range(1, self._cell_right_diag_span + self._square_size()):
+            diag_x = square_corner_x - i - 1
+            diag_y = square_corner_y + self._square_size() - i - 1
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
+
+        for i in range(1, self._cell_right_diag_span + self._square_size()):
+            diag_x = square_corner_x + self._square_size() - i 
+            diag_y = square_corner_y - i
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
+
+        for i in range(0, self._cell_right_diag_span):
+            diag_x = square_corner_x - i - 1
+            diag_y = square_corner_y - i - 1
+            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.WHITE)
 
     def _get_square_corner(self, square_x, square_y):
         corner00x, corner00y = self._get_corner_00()
