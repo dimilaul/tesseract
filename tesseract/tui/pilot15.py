@@ -57,7 +57,7 @@ class Pilot15View(BoardView):
     ):
         controller = board_controller if board_controller is not None else Pilot15Controller()
         screen = virtual_screen if virtual_screen is not None else VirtualTextualScreen(40, 80)
-        super().__init__(controller, screen, 2, 1, 1, 2)
+        super().__init__(controller, screen, 7, 3, 5)
         
     def _render_board(self):
         self._screen.clear()
@@ -96,22 +96,21 @@ class Pilot15View(BoardView):
         corner_on_screen_x: int,
         corner_on_screen_y: int,
     ) -> None:
-        step_x = self._cell_width + 1
-        step_y = self._cell_height + 1
-        square_w = self._square_screen_width()
-        square_h = self._square_screen_height()
+        step_x = self._cell_size + 1
+        step_y = self._cell_size + 1
+        square_s = self._square_size()
         screen_w = self._screen.get_width()
         screen_h = self._screen.get_height()
 
-        for ly in range(square_h):
+        for ly in range(square_s):
             sy = corner_on_screen_y + ly
             if not (0 <= sy < screen_h):
                 continue
-            for lx in range(square_w):
+            for lx in range(square_s):
                 sx = corner_on_screen_x + lx
                 if not (0 <= sx < screen_w):
                     continue
-                ch = self._grid_char(lx, ly, square_w, square_h, step_x, step_y)
+                ch = self._grid_char(lx, ly, square_s, square_s, step_x, step_y)
                 self._screen.set_cell(sx, sy, ch, TextualColor.BLACK, TextualColor.WHITE)
 
     def _render_cell_value(self, x: int, y: int, value: int):
@@ -119,7 +118,7 @@ class Pilot15View(BoardView):
 
 def main():
     controller = Pilot15Controller()
-    screen = VirtualTextualScreen(40, 80)
+    screen = VirtualTextualScreen(60, 80)
     terminal_renderer = TerminalScreenRenderer(screen)
     view = Pilot15View(controller, screen)
     view.render()

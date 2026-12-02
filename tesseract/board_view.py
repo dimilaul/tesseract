@@ -13,14 +13,12 @@ class BoardView:
     def __init__(self,
         board_controller: BoardController,
         virtual_screen: VirtualTextualScreen,
-        cell_width: int = 2,
-        cell_height:int = 1,
-        cell_left_diag_span: int = 1,
-        cell_right_diag_span: int = 2):
+        cell_size,
+        cell_left_diag_span,
+        cell_right_diag_span):
         
         self._screen = virtual_screen
-        self._cell_height = cell_height
-        self._cell_width = cell_width
+        self._cell_size = cell_size
         self._cell_left_diag_span = cell_left_diag_span
         self._cell_right_diag_span = cell_right_diag_span
         self._board_controller = board_controller
@@ -65,33 +63,28 @@ class BoardView:
         return self._board_controller.get_board_model()
 
 
-    def _square_screen_width(self) -> int:
-        square_width = (self._cell_width + 1) * self.get_board_model().get_size_x() + 1 
-        return square_width
+    def _square_size(self) -> int:
+        square_size = (self._cell_size + 1) * self.get_board_model().get_size_x() + 1 
+        return square_size
     
 
-    def _square_screen_height(self) -> int:
-        square_height = (self._cell_height + 1) * self.get_board_model().get_size_y() + 1
-        return square_height
-
-    def _get_corner_00x(self) -> int:
-        corner_00x = (self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_screen_width())
-        return corner_00x
+    def _get_corner_00(self) -> int:
+        corner_00x = (self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_size()) + 1
+        corner_00y = 1
+        return (corner_00x, corner_00y)
 
     def _render_board_frame(self):
         model = self._board_controller.get_board_model()
-        square_w = self._square_screen_width()
-        square_h = self._square_screen_height()
-        corner00x = self._get_corner_00x()
+        square_s = self._square_size()
+        corner00x, corner00y = self._get_corner_00()
         for square_x in range(0, model.get_size_x()):
             for square_y in range(0, model.get_size_y()):
-                corner_on_screen_x = corner00x - square_x * (square_w + self._cell_right_diag_span) + square_y * square_w
-                corner_on_screen_y = square_y * (square_h + self._cell_left_diag_span) + square_x * square_h
-                self._render_board_square(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
+                square_corner_x, square_corner_y = self._get_square_corner(square_x, square_y)
+                self._render_board_square(square_x, square_y, square_corner_x, square_corner_y)
                 if square_y > 0 and self._cell_left_diag_span > 0:
-                    self._render_board_left_diagonal(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
+                    self._render_board_left_diagonal(square_x, square_y, square_corner_x, square_corner_y)
                 if square_x > 0 and self._cell_right_diag_span > 0:
-                    self._render_board_right_diagonal(square_x, square_y, corner_on_screen_x, corner_on_screen_y)
+                    self._render_board_right_diagonal(square_x, square_y, square_corner_x, square_corner_y)
 
     def _render_board_square(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
         raise NotImplementedError("Subclasses must implement the _render_board_square method.")
@@ -101,3 +94,10 @@ class BoardView:
 
     def _render_board_right_diagonal(self, square_i: int, square_j: int, corner_on_screen_x: int, corner_on_screen_y: int):
         pass
+
+    def _get_square_corner(self, square_x, square_y):
+        corner00x, corner00y = self._get_corner_00()
+        square_s = self._square_size()
+        square_corner_x = corner00x + square_x * (square_s + self._cell_right_diag_span) - square_y * (square_s + self._cell_left_diag_span)
+        square_corner_y = corner00y + square_y * (self._cell_left_diag_span + square_s) + square_x * (self._cell_right_diag_span + square_s)
+        return (square_corner_x, square_corner_y)
