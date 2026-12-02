@@ -13,3 +13,4 @@ class BoardCommand(Enum):
     MOVE_SHUFFLE = 9
     MOVE_ORDER = 10
     MOVE_TIMER = 11
+    REVERSE_CONTROLS = 12

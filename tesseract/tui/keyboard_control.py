@@ -30,18 +30,22 @@ class KeyboardControl:
             cmd = BoardCommand.MOVE_RIGHT
         elif inp == 68:
             cmd = BoardCommand.MOVE_LEFT
-        elif inp == ord('w'):
+        elif inp in (ord('w'), ord('W')):
             cmd = BoardCommand.MOVE_UPSQ
-        elif inp == ord('s'):
+        elif inp in (ord('s'), ord('S')):
             cmd = BoardCommand.MOVE_DOWNSQ
-        elif inp == ord('d'):
+        elif inp in (ord('d'), ord('D')):
             cmd = BoardCommand.MOVE_RIGHTSQ
-        elif inp == ord('a'):
+        elif inp in (ord('a'), ord('A')):
             cmd = BoardCommand.MOVE_LEFTSQ
         elif inp == 10 or inp == ord(' '):
             cmd = BoardCommand.MOVE_SHUFFLE
-        elif inp == ord('o'):
+        elif inp in (ord('o'), ord('O')):
             cmd = BoardCommand.MOVE_ORDER
+        elif inp in (ord('r'), ord('R')):
+            cmd = BoardCommand.REVERSE_CONTROLS
+        elif inp in (ord('t'), ord('T')):
+            cmd = BoardCommand.MOVE_TIMER
         return cmd
 
         
