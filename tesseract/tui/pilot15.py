@@ -210,27 +210,39 @@ class Pilot15View(BoardView):
         super().__init__(controller, screen, 8, 5, 3)
 
     def _instructions_printout(self):
-        self.print_on_screen(0, 0, TextualColor.BLACK, TextualColor.GREEN, "Use arrow keys")
-        self.print_on_screen(0, 1, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
-        self.print_on_screen(0, 2, TextualColor.BLACK, TextualColor.GREEN, "inside the square")
-        self.print_on_screen(0, 3, TextualColor.BLACK, TextualColor.GREEN, "Use WASD keys")
-        self.print_on_screen(0, 4, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
-        self.print_on_screen(0, 5, TextualColor.BLACK, TextualColor.GREEN, "from square to square")
-        self.print_on_screen(0, 6, TextualColor.BLACK, TextualColor.GREEN, "Directions:")
+        self.print_on_screen(1, 1, TextualColor.BLACK, TextualColor.GREEN, "Use arrow keys")
+        self.print_on_screen(1, 2, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
+        self.print_on_screen(1, 3, TextualColor.BLACK, TextualColor.GREEN, "inside the square")
 
-        self.print_on_screen(0, 8, TextualColor.BLACK, TextualColor.GREEN, "W    D")
-        self.print_on_screen(0, 9, TextualColor.BLACK, TextualColor.GREEN, " \\  /")
-        self.print_on_screen(0, 10, TextualColor.BLACK, TextualColor.GREEN, "   \\/")
-        self.print_on_screen(0, 11, TextualColor.BLACK, TextualColor.GREEN, "  /\\")
-        self.print_on_screen(0, 12, TextualColor.BLACK, TextualColor.GREEN, " /  \\")
-        self.print_on_screen(0, 13, TextualColor.BLACK, TextualColor.GREEN, "A    S")
+        self.print_on_screen(1, 5, TextualColor.BLACK, TextualColor.GREEN, "Use WASD keys")
+        self.print_on_screen(1, 6, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
+        self.print_on_screen(1, 7, TextualColor.BLACK, TextualColor.GREEN, "from square")
+        self.print_on_screen(1, 8, TextualColor.BLACK, TextualColor.GREEN, "to square")
+
+        self.print_on_screen(1, 10, TextualColor.BLACK, TextualColor.GREEN, "Directions:")
+
+        self.print_on_screen(1, 12,  TextualColor.BLACK, TextualColor.GREEN, "W    D")
+        self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, " \\  /")
+        self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, "  \\/")
+        self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "  /\\")
+        self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, " /  \\")
+        self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "A    S")
 
         self.print_on_screen(50, 0, TextualColor.BLACK, TextualColor.GREEN, "Press Enter or Space")
         self.print_on_screen(50, 1, TextualColor.BLACK, TextualColor.GREEN, "to shuffle")
         self.print_on_screen(50, 3, TextualColor.BLACK, TextualColor.GREEN, "Press O to restore the order")
         self.print_on_screen(50, 5, TextualColor.BLACK, TextualColor.GREEN, "Press R to reverse controls")
         self.print_on_screen(50, 6, TextualColor.BLACK, TextualColor.GREEN, "and move the empty cell")
-        
+
+        self.print_on_screen(60, 55, TextualColor.BLACK, TextualColor.GREEN, "Correct order is:")
+
+        self.print_on_screen(60, 58, TextualColor.BLACK, TextualColor.GREEN, " 1  2     5  6")
+        self.print_on_screen(60, 59, TextualColor.BLACK, TextualColor.GREEN, " 3  4     7  8")
+
+        self.print_on_screen(60, 62, TextualColor.BLACK, TextualColor.GREEN, " 9 10    11 12")
+        self.print_on_screen(60, 63, TextualColor.BLACK, TextualColor.GREEN, "13 14    15")
+
+
     def _render_digit(self, x: int, y: int, value: int, bg: TextualColor, fg: TextualColor):
         if value == 1:
             self._draw_1(x, y, bg, fg)
