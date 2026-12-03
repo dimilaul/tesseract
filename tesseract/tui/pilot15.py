@@ -18,6 +18,7 @@ class Pilot15Model(BoardModel):
                     for t in range(0, 2):
                         value = self._initial_value(x, y, z, t)
                         self.set_cell(x, y, z, t, value)
+        self._empty_cell_position = 15
 
     def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
         return y * 8 + x * 4 + t * 2 + z + 1
@@ -33,52 +34,90 @@ class Pilot15Model(BoardModel):
         return True
 
     def can_move_up(self)->bool:
-        return False
+        _, y, _, _ = self.position_to_coordinates(self._empty_cell_position)
+        return y < self._size_y - 1
 
     def can_move_down(self)->bool:
-        return False
-    
+        _, y, _, _ = self.position_to_coordinates(self._empty_cell_position)
+        return y > 0
+       
     def can_move_left(self)->bool:
-        return False
-    
+        x, _, _, _ = self.position_to_coordinates(self._empty_cell_position)
+        return x > 0    
+
     def can_move_right(self)->bool:
-        return False
+        x, _, _, _ = self.position_to_coordinates(self._empty_cell_position)
+        return x < self._size_x - 1 
+
 
     def can_move_upsq(self)->bool:
-        return False
+        _, _, _, t = self.position_to_coordinates(self._empty_cell_position)
+        return t < self._size_t
 
     def can_move_downsq(self)->bool:
-        return False
+        _, _, _, t = self.position_to_coordinates(self._empty_cell_position)
+        return t > 0
 
     def can_move_leftsq(self)->bool:
-        return False
+        _, _, z, _ = self.position_to_coordinates(self._empty_cell_position)
+        return z > 0
 
     def can_move_rightsq(self)->bool:
-        return False
+        _, _, z, _ = self.position_to_coordinates(self._empty_cell_position)
+        return z < self._size_z
 
+    def _switch_empty_position(self, new_empty_position: int)->None:
+        self._array[self._empty_cell_position] = self._array[new_empty_position]
+        self._array[new_empty_position] = 16
+        self._empty_cell_position = new_empty_position
+    
     def move_up(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        y += 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_down(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        y -= 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
         
     def move_left(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        x += 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_right(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        x -= 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_upsq(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        t += 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_downsq(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        t -= 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_leftsq(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        z += 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def move_rightsq(self)->None:
-        pass
+        x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
+        z -= 1
+        new_empty_position = self.coordinates_to_position(x, y, z, t)
+        self._switch_empty_position(new_empty_position)
 
     def shuffle(self)->None:
         pass
@@ -169,35 +208,38 @@ class Pilot15Controller(BoardController):
             if self.should_flip_command():
                 reverse_board_cmd = self.flip_command(board_cmd)
                 if not self.is_legal(reverse_board_cmd):
-                    self.report_illegal_command(reverse_board_cmd)
+                    self._report_illegal_command(reverse_board_cmd)
                     return True
                 board_cmd = reverse_board_cmd
-                if board_cmd == BoardCommand.LEFT:
-                    self._board_model.move_left()
-                elif board_cmd == BoardCommand.RIGHT:
-                    self._board_model.move_right()
-                elif board_cmd == BoardCommand.UP:
-                    self._board_model.move_up()
-                elif board_cmd == BoardCommand.DOWN:
-                    self._board_model.move_down()
-                elif board_cmd == BoardCommand.LEFTSQ:
-                    self._board_model.move_leftsq()
-                elif board_cmd == BoardCommand.RIGHTSQ:
-                    self._board_model.move_rightsq()
-                elif board_cmd == BoardCommand.UPSQ:
-                    self._board_model.move_upsq()
-                elif board_cmd == BoardCommand.DOWNSQ:
-                    self._board_model.move_downsq()
-                return True
-        if board_cmd == BoardCommand.MOVE_SHUFFLE:
+            if board_cmd == BoardCommand.MOVE_LEFT:
+                self._board_model.move_left()
+            elif board_cmd == BoardCommand.MOVE_RIGHT:
+                self._board_model.move_right()
+            elif board_cmd == BoardCommand.MOVE_UP:
+                self._board_model.move_up()
+            elif board_cmd == BoardCommand.MOVE_DOWN:
+                self._board_model.move_down()
+            elif board_cmd == BoardCommand.MOVE_LEFTSQ:
+                self._board_model.move_leftsq()
+            elif board_cmd == BoardCommand.MOVE_RIGHTSQ:
+                self._board_model.move_rightsq()
+            elif board_cmd == BoardCommand.MOVE_UPSQ:
+                self._board_model.move_upsq()
+            elif board_cmd == BoardCommand.MOVE_DOWNSQ:
+                self._board_model.move_downsq()
+            return True
+        if board_cmd == BoardCommand.SHUFFLE:
             self._board_model.shuffle()
             return True
 
-        if board_cmd == BoardCommand.MOVE_ORDER:
+        if board_cmd == BoardCommand.ORDER:
             self._board_model.order()
             return True
 
         return False
+
+    def _report_illegal_command(self, board_cmd):
+        pass
 
 class Pilot15View(BoardView):
     def __init__(

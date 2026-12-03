@@ -94,7 +94,7 @@ class VirtualScreenPilotView(BoardView):
     ):
         controller = board_controller if board_controller is not None else VirtualScreenPilotController()
         screen = virtual_screen if virtual_screen is not None else VirtualTextualScreen(3, 3)
-        super().__init__(controller, screen, 0, 0, 0, 0)
+        super().__init__(controller, screen, 0, 0, 0)
         
     def _render_board(self):
         char_value = chr(ord('0') + self._board_controller.get_board_model().get_cell(0,0,0,0))

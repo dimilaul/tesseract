@@ -215,10 +215,10 @@ def main():
     while True:
         cmd = keyboard_control.get_next_command_from_input()
         if cmd != BoardCommand.NOP:
-            if cmd == BoardCommand.MOVE_SHUFFLE:
+            if cmd == BoardCommand.SHUFFLE:
                 array = shuffle(array)
                 draw_board(array, Puzzle15BoardStatus.STATUS_SHUFFLED)
-            elif cmd == BoardCommand.MOVE_ORDER:
+            elif cmd == BoardCommand.ORDER:
                 array = init_array()
                 draw_board(array, Puzzle15BoardStatus.STATUS_INITIAL)
             else:

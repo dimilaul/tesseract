@@ -10,7 +10,8 @@ class BoardCommand(Enum):
     MOVE_DOWNSQ = 6
     MOVE_LEFTSQ = 7
     MOVE_RIGHTSQ = 8
-    MOVE_SHUFFLE = 9
-    MOVE_ORDER = 10
-    MOVE_TIMER = 11
+    SHUFFLE = 9
+    ORDER = 10
+    TIMER = 11
     REVERSE_CONTROLS = 12
+    FLAT_VIEW = 13

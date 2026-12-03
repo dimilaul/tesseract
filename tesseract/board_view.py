@@ -13,9 +13,9 @@ class BoardView:
     def __init__(self,
         board_controller: BoardController,
         virtual_screen: VirtualTextualScreen,
-        cell_size,
-        cell_left_diag_span,
-        cell_right_diag_span):
+        cell_size: int = 1,
+        cell_left_diag_span: int = 0,
+        cell_right_diag_span: int = 0):
         
         self._screen = virtual_screen
         self._cell_size = cell_size
@@ -194,6 +194,10 @@ class BoardView:
     def print_on_screen(self, x, y, bg, fg, text):
         for i in range(0, len(text)):
             self._screen.set_cell(x + i, y, text[i], bg, fg)
+
+    def _render_cell_value(self, screen_x: int, screen_y: int, value: int) -> None:
+        # to be implemented in subclasses
+        pass
 
     def _instructions_printout(self):
         # to be implemented in subclasses

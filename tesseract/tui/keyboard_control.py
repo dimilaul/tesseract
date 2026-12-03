@@ -39,9 +39,9 @@ class KeyboardControl:
         elif inp in (ord('a'), ord('A')):
             cmd = BoardCommand.MOVE_LEFTSQ
         elif inp == 10 or inp == ord(' '):
-            cmd = BoardCommand.MOVE_SHUFFLE
+            cmd = BoardCommand.SHUFFLE
         elif inp in (ord('o'), ord('O')):
-            cmd = BoardCommand.MOVE_ORDER
+            cmd = BoardCommand.ORDER
         elif inp in (ord('r'), ord('R')):
             cmd = BoardCommand.REVERSE_CONTROLS
         elif inp in (ord('t'), ord('T')):
