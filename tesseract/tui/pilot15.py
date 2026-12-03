@@ -21,7 +21,7 @@ class Pilot15Model(BoardModel):
         self._empty_cell_position = 15
 
     def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
-        return y * 8 + x * 4 + t * 2 + z + 1
+        return t * 8 + z * 4 + y * 2 + x + 1
 
     def verify_if_solved(self) -> bool:
         for x in range(0, 2):
@@ -263,12 +263,12 @@ class Pilot15View(BoardView):
 
         self.print_on_screen(1, 10, TextualColor.BLACK, TextualColor.GREEN, "Directions:")
 
-        self.print_on_screen(1, 12,  TextualColor.BLACK, TextualColor.GREEN, "W    D")
+        self.print_on_screen(1, 12,  TextualColor.BLACK, TextualColor.GREEN, "A    W")
         self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, " \\  /")
         self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, "  \\/")
         self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "  /\\")
         self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, " /  \\")
-        self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "A    S")
+        self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "S    D")
 
         self.print_on_screen(50, 0, TextualColor.BLACK, TextualColor.GREEN, "Press Enter or Space")
         self.print_on_screen(50, 1, TextualColor.BLACK, TextualColor.GREEN, "to shuffle")

@@ -87,11 +87,11 @@ class BoardView:
                     self._render_board_left_diagonal(square_x, square_y, square_corner_x, square_corner_y)
                 if square_x > 0 and self._cell_right_diag_span > 0:
                     self._render_board_right_diagonal(square_x, square_y, square_corner_x, square_corner_y)
-                for z in range(0, model.get_size_z()):
-                    for t in range(0, model.get_size_t()):
-                        value_x_y_z_t: int = model.get_cell(square_x, square_y, z, t)
-                        screen_position_x = square_corner_x + z * (self._cell_size + 1)
-                        screen_position_y = square_corner_y + t * (self._cell_size + 1)
+                for x in range(0, model.get_size_z()):
+                    for y in range(0, model.get_size_t()):
+                        value_x_y_z_t: int = model.get_cell(x, y, square_x, square_y)
+                        screen_position_x = square_corner_x + x * (self._cell_size + 1)
+                        screen_position_y = square_corner_y + y * (self._cell_size + 1)
                         self._render_cell_value(screen_position_x + 1, screen_position_y + 1, value_x_y_z_t)
 
     @staticmethod
