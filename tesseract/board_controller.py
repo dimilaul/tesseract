@@ -34,7 +34,10 @@ class BoardController:
     def process_command(self, board_cmd: BoardCommand)->None:
         if board_cmd == BoardCommand.NOP:
             return
-        if not self.is_legal(board_cmd):
+        if self.is_legal(board_cmd):
+            apply_result = self._apply_command(board_cmd)
+            if not apply_result:
+                self._report_illegal_command(board_cmd)
+        else:
             self._report_illegal_command(board_cmd)
-        if self._apply_command(board_cmd):
-            self.emit_model_changed()
+        self.emit_model_changed()

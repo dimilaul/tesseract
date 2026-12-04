@@ -43,16 +43,15 @@ class Pilot15Model(BoardModel):
        
     def can_move_left(self)->bool:
         x, _, _, _ = self.position_to_coordinates(self._empty_cell_position)
-        return x > 0    
+        return x < self._size_x - 1 
 
     def can_move_right(self)->bool:
         x, _, _, _ = self.position_to_coordinates(self._empty_cell_position)
-        return x < self._size_x - 1 
-
+        return x > 0    
 
     def can_move_upsq(self)->bool:
         _, _, _, t = self.position_to_coordinates(self._empty_cell_position)
-        return t < self._size_t
+        return t < self._size_t - 1
 
     def can_move_downsq(self)->bool:
         _, _, _, t = self.position_to_coordinates(self._empty_cell_position)
@@ -60,11 +59,11 @@ class Pilot15Model(BoardModel):
 
     def can_move_leftsq(self)->bool:
         _, _, z, _ = self.position_to_coordinates(self._empty_cell_position)
-        return z > 0
+        return z < self._size_z - 1
 
     def can_move_rightsq(self)->bool:
         _, _, z, _ = self.position_to_coordinates(self._empty_cell_position)
-        return z < self._size_z
+        return z > 0
 
     def _switch_empty_position(self, new_empty_position: int)->None:
         self._array[self._empty_cell_position] = self._array[new_empty_position]
@@ -179,13 +178,13 @@ class Pilot15Controller(BoardController):
             if board_cmd == BoardCommand.MOVE_RIGHT:
                 return self._board_model.can_move_right()
             if board_cmd == BoardCommand.MOVE_UPSQ:
-                return self._board_model.can_move_up()
+                return self._board_model.can_move_upsq()
             if board_cmd == BoardCommand.MOVE_DOWNSQ:
-                return self._board_model.can_move_down()
+                return self._board_model.can_move_downsq()
             if board_cmd == BoardCommand.MOVE_LEFTSQ:
-                return self._board_model.can_move_left()
+                return self._board_model.can_move_leftsq()
             if board_cmd == BoardCommand.MOVE_RIGHTSQ:
-                return self._board_model.can_move_right()
+                return self._board_model.can_move_rightsq()
             return False
         
         return False
