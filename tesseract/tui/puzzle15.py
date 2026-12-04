@@ -1,10 +1,10 @@
 from tesseract.tui.terminal.terminal_screen import TerminalScreenRenderer
 from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
-from tesseract.puzzle15.puzzle15 import Puzzle15
+from tesseract.puzzle15.virtual_puzzle15 import VirtualPuzzle15
 
 def main():
-    puzzle15 = Puzzle15()
+    puzzle15 = VirtualPuzzle15()
     _ = TerminalScreenRenderer(puzzle15.get_screen())
     puzzle15.render_view()
     
