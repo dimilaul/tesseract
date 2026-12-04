@@ -1,12 +1,5 @@
-from typing import Optional
-
 from tesseract.board_controller import BoardController
-from tesseract.board_view import BoardView, VirtualTextualScreen
-from tesseract.tui.terminal.terminal_control import TerminalControl
-from tesseract.tui.terminal.terminal_screen import TerminalScreenRenderer
-from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
-from tesseract.textual_color import TextualColor
 from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
 
 class Puzzle15BoardController(BoardController):
