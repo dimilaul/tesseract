@@ -10,6 +10,7 @@ from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
 from tesseract.textual_color import TextualColor
 from tesseract.board_status import BoardStatus
+from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
 
 class Pilot15Model(BoardModel):
     DEFAULT_NUMBER_OF_SHUFFLE_MOVES = 5
@@ -212,7 +213,7 @@ class Pilot15Model(BoardModel):
 
 class Pilot15Controller(BoardController):
     def __init__(self):
-        super().__init__(Pilot15Model())
+        super().__init__(Puzzle15BoardModel())
         self._to_flip = False
 
     def should_flip_command(self)->bool:
