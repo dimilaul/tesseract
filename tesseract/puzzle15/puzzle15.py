@@ -1,0 +1,27 @@
+from tesseract.board_view import VirtualTextualScreen
+from tesseract.board_command import BoardCommand
+from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
+from tesseract.puzzle15.puzzle15_board_view import Puzzle15BlocksView, Puzzle15View
+
+class Puzzle15:
+    def __init__(self):
+        self._controller = Puzzle15BoardController()
+        self._screen = VirtualTextualScreen(67, 80)
+        self._view = Puzzle15BlocksView(self._controller, self._screen)
+
+    def get_screen(self)->VirtualTextualScreen:
+        return self._screen
+
+    def get_controller(self)->Puzzle15BoardController:
+        return self._controller
+
+    def get_view(self)->Puzzle15View:
+        return self._view
+
+    def render_view(self):
+        self._view.render()
+
+    def process_command_by_controller(self, cmd: BoardCommand)->None:
+        self._controller.process_command(cmd)
+
+    
