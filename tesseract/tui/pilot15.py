@@ -195,6 +195,17 @@ class Pilot15Model(BoardModel):
     def order(self)->None:
         pass
 
+    def increase_shuffle_moves(self)->None:
+        if self._number_of_shuffle_moves < 300:
+            self._number_of_shuffle_moves *= 2
+
+    def decrease_shuffle_moves(self)->None:
+        if self._number_of_shuffle_moves > 5:
+            self._number_of_shuffle_moves //= 2
+
+    def get_number_of_shuffle_moves(self)->int:
+        return self._number_of_shuffle_moves
+
 class Pilot15Controller(BoardController):
     def __init__(self):
         super().__init__(Pilot15Model())
@@ -227,7 +238,14 @@ class Pilot15Controller(BoardController):
             return board_cmd
         
     def is_legal(self, board_cmd: BoardCommand)->bool:
-        if board_cmd in [BoardCommand.NOP, BoardCommand.SHUFFLE, BoardCommand.ORDER, BoardCommand.REVERSE_CONTROLS]:
+        if board_cmd in [BoardCommand.NOP,
+                         BoardCommand.SHUFFLE,
+                         BoardCommand.ORDER,
+                         BoardCommand.REVERSE_CONTROLS,
+                         BoardCommand.FLAT_VIEW,
+                         BoardCommand.INCREASE_SHUFFLE,
+                         BoardCommand.DECREASE_SHUFFLE
+                         ]:
             return True
         if board_cmd in [BoardCommand.MOVE_UP,
                          BoardCommand.MOVE_DOWN,
@@ -276,6 +294,17 @@ class Pilot15Controller(BoardController):
             self._board_model.order()
             return True
 
+        if board_cmd == BoardCommand.INCREASE_SHUFFLE:
+            self._board_model.increase_shuffle_moves()
+            return True
+
+        if board_cmd == BoardCommand.DECREASE_SHUFFLE:
+            self._board_model.decrease_shuffle_moves()
+            return True
+
+        if board_cmd == BoardCommand.FLAT_VIEW:
+            return False
+
         return False
 
 class Pilot15View(BoardView):
@@ -313,6 +342,8 @@ class Pilot15View(BoardView):
         self.print_on_screen(50, 5, TextualColor.BLACK, TextualColor.GREEN, "Press R to reverse controls")
         self.print_on_screen(50, 6, TextualColor.BLACK, TextualColor.GREEN, "and move the empty cell")
 
+        self.print_on_screen(60, 53, TextualColor.BLACK, TextualColor.GREEN, f"Shuffle moves: {self._board_controller._board_model.get_number_of_shuffle_moves()}")
+        
         self.print_on_screen(60, 55, TextualColor.BLACK, TextualColor.GREEN, "Correct order is:")
 
         self.print_on_screen(60, 58, TextualColor.BLACK, TextualColor.GREEN, " 1  2     5  6")

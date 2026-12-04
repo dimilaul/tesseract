@@ -15,3 +15,5 @@ class BoardCommand(Enum):
     TIMER = 11
     REVERSE_CONTROLS = 12
     FLAT_VIEW = 13
+    INCREASE_SHUFFLE = 14
+    DECREASE_SHUFFLE = 15

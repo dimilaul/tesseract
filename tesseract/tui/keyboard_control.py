@@ -48,6 +48,10 @@ class KeyboardControl:
             cmd = BoardCommand.TIMER
         elif inp in (ord('f'), ord('F')):
             cmd = BoardCommand.FLAT_VIEW
+        elif inp == ord('+'):
+            cmd = BoardCommand.INCREASE_SHUFFLE
+        elif inp == ord('-'):
+            cmd = BoardCommand.DECREASE_SHUFFLE
         return cmd
 
         
