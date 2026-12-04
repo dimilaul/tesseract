@@ -1,3 +1,6 @@
+import time
+
+from tesseract.board_status import BoardStatus
 from tesseract.board_model import BoardModel
 from tesseract.board_command import BoardCommand
 from tesseract.event_queue import EventQueue, ModelChangedEvent
@@ -28,8 +31,12 @@ class BoardController:
     def _apply_command(self, board_cmd: BoardCommand)->bool:
         return False
 
-    def _report_illegal_command(self, board_cnd):
-        pass
+    def _report_illegal_command(self, board_cmd):
+        self._board_model.set_status(BoardStatus.ILLEGAL_MOVE)
+        self.emit_model_changed()
+        time.sleep(0.2)
+        self._board_model.set_status(BoardStatus.GAMEPLAY)
+        self.emit_model_changed()
     
     def process_command(self, board_cmd: BoardCommand)->None:
         if board_cmd == BoardCommand.NOP:

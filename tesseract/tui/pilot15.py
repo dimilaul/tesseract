@@ -237,9 +237,6 @@ class Pilot15Controller(BoardController):
 
         return False
 
-    def _report_illegal_command(self, board_cmd):
-        pass
-
 class Pilot15View(BoardView):
     def __init__(
         self,

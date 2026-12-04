@@ -16,8 +16,8 @@ class VirtualTextualScreen:
     def get_event_queue(self)->EventQueue:
         return self._screen_event_queue
         
-    def clear(self):
-        self._screen_matrix = [[(' ', TextualColor.BLACK, TextualColor.BLACK) for i in range(0, self._width)] for j in range(0, self._height)]
+    def clear(self, bg = TextualColor.BLACK):
+        self._screen_matrix = [[(' ', bg, TextualColor.BLACK) for i in range(0, self._width)] for j in range(0, self._height)]
 
     def render(self)->None:
         self._screen_event_queue.emit(ScreenUpdatedEvent(self))

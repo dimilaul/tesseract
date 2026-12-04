@@ -1,3 +1,5 @@
+from tesseract.board_status import BoardStatus
+
 class BoardModel:
     """
     Generic 4D model of a board as a linear int array with tensor representation of the content
@@ -14,6 +16,7 @@ class BoardModel:
         self._size_z = size_z
         self._size_t = size_t
         self._initialize_array()
+        self._status = BoardStatus.INITIAL
 
     def get_size_x(self)->int:
         return self._size_x
@@ -26,6 +29,12 @@ class BoardModel:
 
     def get_size_t(self)->int:
         return self._size_t
+
+    def set_status(self, status: BoardStatus)->None:
+        self._status = status
+
+    def get_status(self)->BoardStatus:
+        return self._status
         
     def position_to_coordinates(self, position: int)->tuple[int, int, int, int]:
         return (position // 8, position % 8 // 4, position % 4 // 2, position % 2)

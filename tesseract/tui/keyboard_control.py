@@ -45,7 +45,9 @@ class KeyboardControl:
         elif inp in (ord('r'), ord('R')):
             cmd = BoardCommand.REVERSE_CONTROLS
         elif inp in (ord('t'), ord('T')):
-            cmd = BoardCommand.MOVE_TIMER
+            cmd = BoardCommand.TIMER
+        elif inp in (ord('f'), ord('F')):
+            cmd = BoardCommand.FLAT_VIEW
         return cmd
 
         

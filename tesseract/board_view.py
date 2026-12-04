@@ -1,10 +1,11 @@
-from tesseract.board_model import BoardModel
 from enum import Enum
+from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.event_queue import ModelChangedEvent
 from tesseract.virtual_textual_screen import VirtualTextualScreen
 from tesseract.textual_color import TextualColor
+from tesseract.board_status import BoardStatus
 
 class BoardView:
     """
@@ -57,7 +58,12 @@ class BoardView:
         return self._screen
 
     def _render_board(self):
-        self._screen.clear()
+        bg: TextualColor = TextualColor.BLACK
+        if self.get_board_model().get_status() == BoardStatus.ILLEGAL_MOVE:
+            bg = TextualColor.RED
+        elif self.get_board_model().get_status() == BoardStatus.SOLVED:
+            bg = TextualColor.GREEN
+        self._screen.clear(bg)
         self._render_board_frame()
         self._instructions_printout()
 
