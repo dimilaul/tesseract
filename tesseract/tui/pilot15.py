@@ -129,14 +129,68 @@ class Pilot15Model(BoardModel):
         new_empty_position = self.coordinates_to_position(x, y, z, t)
         self._switch_empty_position(new_empty_position)
 
-    def transform(self, cmd: BoardCommand)->None:
-        self._array #TODO
-        pass
+    def move(self, board_cmd: BoardCommand)->None:
+        if board_cmd == BoardCommand.MOVE_LEFT:
+            self.move_left()
+        elif board_cmd == BoardCommand.MOVE_RIGHT:
+            self.move_right()
+        elif board_cmd == BoardCommand.MOVE_UP:
+            self.move_up()
+        elif board_cmd == BoardCommand.MOVE_DOWN:
+            self.move_down()
+        elif board_cmd == BoardCommand.MOVE_LEFTSQ:
+            self.move_leftsq()
+        elif board_cmd == BoardCommand.MOVE_RIGHTSQ:
+            self.move_rightsq()
+        elif board_cmd == BoardCommand.MOVE_UPSQ:
+            self.move_upsq()
+        elif board_cmd == BoardCommand.MOVE_DOWNSQ:
+            self.move_downsq()
+        self.verify_and_report_solved()
 
+    def allowed_move(self, board_cmd: BoardCommand)->bool:
+        if board_cmd == BoardCommand.MOVE_LEFT:
+            return self.can_move_left()
+        elif board_cmd == BoardCommand.MOVE_RIGHT:
+            return self.can_move_right()
+        elif board_cmd == BoardCommand.MOVE_UP:
+            return self.can_move_up()
+        elif board_cmd == BoardCommand.MOVE_DOWN:
+            return self.can_move_down()
+        elif board_cmd == BoardCommand.MOVE_LEFTSQ:
+            return self.can_move_leftsq()
+        elif board_cmd == BoardCommand.MOVE_RIGHTSQ:
+            return self.can_move_rightsq()
+        elif board_cmd == BoardCommand.MOVE_UPSQ:
+            return self.can_move_upsq()
+        elif board_cmd == BoardCommand.MOVE_DOWNSQ:
+            return self.can_move_downsq()
+        return False
+
+    def _choose_random_command(self, rnd_num: int)->BoardCommand:
+        if rnd_num == 0:
+            return BoardCommand.MOVE_UP
+        if rnd_num == 1:
+            return BoardCommand.MOVE_DOWN
+        if rnd_num == 2:
+            return BoardCommand.MOVE_LEFT
+        if rnd_num == 3:
+            return BoardCommand.MOVE_RIGHT
+        if rnd_num == 4:
+            return BoardCommand.MOVE_UPSQ
+        if rnd_num == 5:
+            return BoardCommand.MOVE_DOWNSQ
+        if rnd_num == 6:
+            return BoardCommand.MOVE_LEFTSQ
+        if rnd_num == 7:
+            return BoardCommand.MOVE_RIGHTSQ
+        return BoardCommand.NOP
+    
     def shuffle(self)->None:
         for move in range(self._number_of_shuffle_moves):
-            cmd = random.sample(range(1, 9), 1)[0]
-            self.transform(cmd)
+            cmd = self._choose_random_command(random.sample(range(8), 1)[0])
+            if self.allowed_move(cmd):
+                self.move(cmd)
 
     def order(self)->None:
         pass
@@ -186,23 +240,7 @@ class Pilot15Controller(BoardController):
                          ]:
             if self.should_flip_command():
                 board_cmd = self.flip_command(board_cmd)
-            if board_cmd == BoardCommand.MOVE_UP:
-                return self._board_model.can_move_up()
-            if board_cmd == BoardCommand.MOVE_DOWN:
-                return self._board_model.can_move_down()
-            if board_cmd == BoardCommand.MOVE_LEFT:
-                return self._board_model.can_move_left()
-            if board_cmd == BoardCommand.MOVE_RIGHT:
-                return self._board_model.can_move_right()
-            if board_cmd == BoardCommand.MOVE_UPSQ:
-                return self._board_model.can_move_upsq()
-            if board_cmd == BoardCommand.MOVE_DOWNSQ:
-                return self._board_model.can_move_downsq()
-            if board_cmd == BoardCommand.MOVE_LEFTSQ:
-                return self._board_model.can_move_leftsq()
-            if board_cmd == BoardCommand.MOVE_RIGHTSQ:
-                return self._board_model.can_move_rightsq()
-            return False
+            return self._board_model.allowed_move(board_cmd)
         
         return False
         
@@ -227,23 +265,7 @@ class Pilot15Controller(BoardController):
                     self._report_illegal_command(reverse_board_cmd)
                     return True
                 board_cmd = reverse_board_cmd
-            if board_cmd == BoardCommand.MOVE_LEFT:
-                self._board_model.move_left()
-            elif board_cmd == BoardCommand.MOVE_RIGHT:
-                self._board_model.move_right()
-            elif board_cmd == BoardCommand.MOVE_UP:
-                self._board_model.move_up()
-            elif board_cmd == BoardCommand.MOVE_DOWN:
-                self._board_model.move_down()
-            elif board_cmd == BoardCommand.MOVE_LEFTSQ:
-                self._board_model.move_leftsq()
-            elif board_cmd == BoardCommand.MOVE_RIGHTSQ:
-                self._board_model.move_rightsq()
-            elif board_cmd == BoardCommand.MOVE_UPSQ:
-                self._board_model.move_upsq()
-            elif board_cmd == BoardCommand.MOVE_DOWNSQ:
-                self._board_model.move_downsq()
-            self._board_model.verify_and_report_solved()
+            self._board_model.move(board_cmd)
             return True
         if board_cmd == BoardCommand.SHUFFLE:
             self._board_model.shuffle()
