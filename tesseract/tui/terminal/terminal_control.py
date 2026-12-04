@@ -1,6 +1,5 @@
 
-from tesseract.board_view import TextualColor
-from tesseract.board_view import VirtualTextualScreen
+from tesseract.virtual_screen.textual_color import TextualColor
 
 class TerminalControl:
     BOARD_TUI_HEIGHT = 12

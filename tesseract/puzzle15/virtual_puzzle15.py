@@ -1,4 +1,4 @@
-from tesseract.board_view import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 from tesseract.board_command import BoardCommand
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
 from tesseract.puzzle15.puzzle15_board_view import Puzzle15BlocksView, Puzzle15View

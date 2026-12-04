@@ -1,13 +1,9 @@
-from tesseract.board_controller import BoardController
-from tesseract.board_view import BoardView, VirtualTextualScreen
-
-from typing import Optional
-
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
-from tesseract.board_view import BoardView, VirtualTextualScreen
-from tesseract.textual_color import TextualColor
+from tesseract.virtual_screen.virtual_screen_board_view import VirtualScreenBoardView
+from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.textual_color import TextualColor
 
-class Puzzle15View(BoardView):
+class Puzzle15View(VirtualScreenBoardView):
     def __init__(
         self,
         board_controller: Puzzle15BoardController,

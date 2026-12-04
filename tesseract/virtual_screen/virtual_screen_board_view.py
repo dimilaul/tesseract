@@ -3,11 +3,11 @@ from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.event_queue import ModelChangedEvent
-from tesseract.virtual_textual_screen import VirtualTextualScreen
-from tesseract.textual_color import TextualColor
+from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.textual_color import TextualColor
 from tesseract.board_status import BoardStatus
 
-class BoardView:
+class VirtualScreenBoardView:
     """
     Generic ASCII-graphical representation of a 4D board
     """

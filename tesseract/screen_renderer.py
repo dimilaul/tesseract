@@ -1,7 +1,7 @@
 from typing import Optional
 
 from tesseract.event_queue import EventQueue, ScreenUpdatedEvent
-from tesseract.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 
 
 class ScreenRenderer:

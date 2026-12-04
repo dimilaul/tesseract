@@ -1,5 +1,5 @@
 from tesseract.event_queue import EventQueue, ScreenUpdatedEvent
-from tesseract.textual_color import TextualColor
+from tesseract.virtual_screen.textual_color import TextualColor
 
 class VirtualTextualScreen:
     """
