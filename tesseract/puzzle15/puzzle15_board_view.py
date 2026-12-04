@@ -1,20 +1,218 @@
 from tesseract.board_controller import BoardController
 from tesseract.board_view import BoardView, VirtualTextualScreen
-from tesseract.board_command import BoardCommand
 
-class Puzzle15BoardView(BoardView):
-    CELL_WIDTH = 2
-    CELL_HEIGHT = 1
-    CELL_DIAG_LEFT = 1
-    CELL_DIAG_RIGHT = 2
-    
-    def __init__(self,
-        board_controller: BoardController,
-        virtual_screen: VirtualTextualScreen):
-        super().__init__(
-            board_controller,
-            virtual_screen,
-            self.CELL_WIDTH,
-            self.CELL_HEIGHT,
-            self.CELL_DIAG_LEFT,
-            self.CELL_DIAG_RIGHT)
+from typing import Optional
+
+from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
+from tesseract.board_view import BoardView, VirtualTextualScreen
+from tesseract.textual_color import TextualColor
+
+class Puzzle15View(BoardView):
+    def __init__(
+        self,
+        board_controller: Puzzle15BoardController,
+        virtual_screen: VirtualTextualScreen = None,
+    ):
+        controller = board_controller
+        screen = virtual_screen
+        super().__init__(controller, screen, 8, 5, 3)
+
+    def _instructions_printout(self):
+        self.print_on_screen(1, 1, TextualColor.BLACK, TextualColor.GREEN, "Use arrow keys")
+        self.print_on_screen(1, 2, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
+        self.print_on_screen(1, 3, TextualColor.BLACK, TextualColor.GREEN, "inside the square")
+
+        self.print_on_screen(1, 5, TextualColor.BLACK, TextualColor.GREEN, "Use WASD keys")
+        self.print_on_screen(1, 6, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces")
+        self.print_on_screen(1, 7, TextualColor.BLACK, TextualColor.GREEN, "from square")
+        self.print_on_screen(1, 8, TextualColor.BLACK, TextualColor.GREEN, "to square")
+
+        self.print_on_screen(1, 10, TextualColor.BLACK, TextualColor.GREEN, "Directions:")
+
+        self.print_on_screen(1, 12,  TextualColor.BLACK, TextualColor.GREEN, "A    W")
+        self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, " \\  /")
+        self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, "  \\/")
+        self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "  /\\")
+        self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, " /  \\")
+        self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "S    D")
+
+        self.print_on_screen(50, 0, TextualColor.BLACK, TextualColor.GREEN, "Press Enter or Space")
+        self.print_on_screen(50, 1, TextualColor.BLACK, TextualColor.GREEN, "to shuffle")
+        self.print_on_screen(50, 3, TextualColor.BLACK, TextualColor.GREEN, "Press O to restore the order")
+        self.print_on_screen(50, 5, TextualColor.BLACK, TextualColor.GREEN, "Press R to reverse controls")
+        self.print_on_screen(50, 6, TextualColor.BLACK, TextualColor.GREEN, "and move the empty cell")
+
+        self.print_on_screen(60, 53, TextualColor.BLACK, TextualColor.GREEN, f"Shuffle moves: {self._board_controller._board_model.get_number_of_shuffle_moves()}")
+        
+        self.print_on_screen(60, 55, TextualColor.BLACK, TextualColor.GREEN, "Correct order is:")
+
+        self.print_on_screen(60, 58, TextualColor.BLACK, TextualColor.GREEN, " 1  2     5  6")
+        self.print_on_screen(60, 59, TextualColor.BLACK, TextualColor.GREEN, " 3  4     7  8")
+
+        self.print_on_screen(60, 62, TextualColor.BLACK, TextualColor.GREEN, " 9 10    11 12")
+        self.print_on_screen(60, 63, TextualColor.BLACK, TextualColor.GREEN, "13 14    15")
+
+
+    def _render_digit(self, x: int, y: int, value: int, bg: TextualColor, fg: TextualColor):
+        if value == 1:
+            self._draw_1(x, y, bg, fg)
+        elif value == 2:
+            self._draw_2(x, y, bg, fg)
+        elif value == 3:
+            self._draw_3(x, y, bg, fg)
+        elif value == 4:
+            self._draw_4(x, y, bg, fg)
+        elif value == 5:
+            self._draw_5(x, y, bg, fg)
+        elif value == 6:
+            self._draw_6(x, y, bg, fg)
+        elif value == 7:
+            self._draw_7(x, y, bg, fg)
+        elif value == 8:
+            self._draw_8(x, y, bg, fg)
+        elif value == 9:
+            self._draw_9(x, y, bg, fg)
+        elif value == 0:
+            self._draw_0(x, y, bg, fg)
+
+    def _render_cell_value(self, x: int, y: int, value: int):
+        fg = TextualColor.WHITE
+        bg = TextualColor.BLACK
+        if value > 9 and value != 16:
+            self._render_digit(x - 1, y + 1, 1, bg, fg)
+            self._render_digit(x + 4, y + 1, value - 10, bg, fg)
+        elif value <= 9:
+            self._render_digit(x + 2, y + 1, value, bg, fg)
+
+    def _draw_1(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x+2, y, 1, bg, fg)
+        self.render_screen_cell(x+2, y+1, 1, bg, fg)
+        self.render_screen_cell(x+2, y+2, 1, bg, fg)
+        self.render_screen_cell(x+2, y+3, 1, bg, fg)
+        self.render_screen_cell(x+2, y+4, 1, bg, fg)
+
+    def _draw_2(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 2, bg, fg)
+        self.render_screen_cell(x+1, y, 2, bg, fg)
+        self.render_screen_cell(x+2, y, 2, bg, fg)
+        self.render_screen_cell(x+2, y+1, 2, bg, fg)
+        self.render_screen_cell(x+2, y+2, 2, bg, fg)
+        self.render_screen_cell(x+1, y+2, 2, bg, fg)
+        self.render_screen_cell(x, y+2, 2, bg, fg)
+        self.render_screen_cell(x, y+3, 2, bg, fg)
+        self.render_screen_cell(x, y+4, 2, bg, fg)
+        self.render_screen_cell(x+1, y+4, 2, bg, fg)
+        self.render_screen_cell(x+2, y+4, 2, bg, fg)
+
+    def _draw_3(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 3, bg, fg)
+        self.render_screen_cell(x+1, y, 3, bg, fg)
+        self.render_screen_cell(x+2, y, 3, bg, fg)
+        self.render_screen_cell(x+2, y+1, 3, bg, fg)
+        self.render_screen_cell(x+2, y+2, 3, bg, fg)
+        self.render_screen_cell(x+1, y+2, 3, bg, fg)
+        self.render_screen_cell(x, y+2, 3, bg, fg)
+        self.render_screen_cell(x+2, y+3, 3, bg, fg)
+        self.render_screen_cell(x+2, y+4, 3, bg, fg)
+        self.render_screen_cell(x+1, y+4, 3, bg, fg)
+        self.render_screen_cell(x, y+4, 3, bg, fg)
+
+    def _draw_4(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 4, bg, fg)
+        self.render_screen_cell(x, y+1, 4, bg, fg)
+        self.render_screen_cell(x, y+2, 4, bg, fg)
+        self.render_screen_cell(x+1, y+2, 4, bg, fg)
+        self.render_screen_cell(x+2, y+2, 4, bg, fg)
+        self.render_screen_cell(x+2, y, 4, bg, fg)
+        self.render_screen_cell(x+2, y+1, 4, bg, fg)
+        self.render_screen_cell(x+2, y+3, 4, bg, fg)
+        self.render_screen_cell(x+2, y+4, 4, bg, fg)
+
+    def _draw_5(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 5, bg, fg)
+        self.render_screen_cell(x+1, y, 5, bg, fg)
+        self.render_screen_cell(x+2, y, 5, bg, fg)
+        self.render_screen_cell(x, y+1, 5, bg, fg)
+        self.render_screen_cell(x, y+2, 5, bg, fg)
+        self.render_screen_cell(x+1, y+2, 5, bg, fg)
+        self.render_screen_cell(x+2, y+2, 5, bg, fg)
+        self.render_screen_cell(x+2, y+3, 5, bg, fg)
+        self.render_screen_cell(x+2, y+4, 5, bg, fg)
+        self.render_screen_cell(x+1, y+4, 5, bg, fg)
+        self.render_screen_cell(x, y+4, 5, bg, fg)
+
+    def _draw_6(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 6, bg, fg)
+        self.render_screen_cell(x+1, y, 6, bg, fg)
+        self.render_screen_cell(x+2, y, 6, bg, fg)
+        self.render_screen_cell(x, y+1, 6, bg, fg)
+        self.render_screen_cell(x, y+2, 6, bg, fg)
+        self.render_screen_cell(x+1, y+2, 6, bg, fg)
+        self.render_screen_cell(x+2, y+2, 6, bg, fg)
+        self.render_screen_cell(x+2, y+3, 6, bg, fg)
+        self.render_screen_cell(x+2, y+4, 6, bg, fg)
+        self.render_screen_cell(x+1, y+4, 6, bg, fg)
+        self.render_screen_cell(x, y+4, 6, bg, fg)
+        self.render_screen_cell(x, y+3, 6, bg, fg)
+
+    def _draw_7(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 7, bg, fg)
+        self.render_screen_cell(x+1, y, 7, bg, fg)
+        self.render_screen_cell(x+2, y, 7, bg, fg)
+        self.render_screen_cell(x+2, y+1, 7, bg, fg)
+        self.render_screen_cell(x+2, y+2, 7, bg, fg)
+        self.render_screen_cell(x+2, y+3, 7, bg, fg)
+        self.render_screen_cell(x+2, y+4, 7, bg, fg)
+
+    def _draw_8(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 8, bg, fg)
+        self.render_screen_cell(x+1, y, 8, bg, fg)
+        self.render_screen_cell(x+2, y, 8, bg, fg)
+        self.render_screen_cell(x, y+1, 8, bg, fg)
+        self.render_screen_cell(x+2, y+1, 8, bg, fg)
+        self.render_screen_cell(x, y+2, 8, bg, fg)
+        self.render_screen_cell(x+1, y+2, 8, bg, fg)
+        self.render_screen_cell(x+2, y+2, 8, bg, fg)
+        self.render_screen_cell(x, y+3, 8, bg, fg)
+        self.render_screen_cell(x+2, y+3, 8, bg, fg)
+        self.render_screen_cell(x, y+4, 8, bg, fg)
+        self.render_screen_cell(x+1, y+4, 8, bg, fg)
+        self.render_screen_cell(x+2, y+4, 8, bg, fg)
+
+    def _draw_9(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 9, bg, fg)
+        self.render_screen_cell(x+1, y, 9, bg, fg)
+        self.render_screen_cell(x+2, y, 9, bg, fg)
+        self.render_screen_cell(x, y+1, 9, bg, fg)
+        self.render_screen_cell(x+2, y+1, 9, bg, fg)
+        self.render_screen_cell(x, y+2, 9, bg, fg)
+        self.render_screen_cell(x+1, y+2, 9, bg, fg)
+        self.render_screen_cell(x+2, y+2, 9, bg, fg)
+        self.render_screen_cell(x+2, y+3, 9, bg, fg)
+        self.render_screen_cell(x+2, y+4, 9, bg, fg)
+
+    def _draw_0(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
+        self.render_screen_cell(x, y, 0, bg, fg)
+        self.render_screen_cell(x+1, y, 0, bg, fg)
+        self.render_screen_cell(x+2, y, 0, bg, fg)
+        self.render_screen_cell(x, y+1, 0, bg, fg)
+        self.render_screen_cell(x+2, y+1, 0, bg, fg)
+        self.render_screen_cell(x, y+2, 0, bg, fg)
+        self.render_screen_cell(x+2, y+2, 0, bg, fg)
+        self.render_screen_cell(x, y+3, 0, bg, fg)
+        self.render_screen_cell(x+2, y+3, 0, bg, fg)
+        self.render_screen_cell(x, y+4, 0, bg, fg)
+        self.render_screen_cell(x+1, y+4, 0, bg, fg)
+        self.render_screen_cell(x+2, y+4, 0, bg, fg)
+
+    def render_screen_cell(self, x: int, y: int, value: int,bg: TextualColor, fg: TextualColor) -> None:
+        raise NotImplementedError("render_screen_cell must be implemented in a subclass of Pilot15View")
+
+class Puzzle15BlocksView(Puzzle15View):
+    def render_screen_cell(self, x: int, y: int, value: int,bg: TextualColor, fg: TextualColor) -> None:
+        self._screen.set_cell(x, y, '#', bg, fg)
+
+
+class Puzzle15DigitsView(Puzzle15View):
+    def _render_cell_value(self, x: int, y: int, value: int):
+        self._screen.set_cell(x, y, str(value), TextualColor.WHITE, TextualColor.BLACK)
