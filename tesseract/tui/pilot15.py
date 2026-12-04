@@ -8,6 +8,7 @@ from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
 from tesseract.textual_color import TextualColor
 from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
+from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
 
 class Pilot15Controller(BoardController):
     def __init__(self):
@@ -115,8 +116,8 @@ class Pilot15View(BoardView):
         board_controller: Optional[BoardController] = None,
         virtual_screen: Optional[VirtualTextualScreen] = None,
     ):
-        controller = board_controller if board_controller is not None else Pilot15Controller()
-        screen = virtual_screen if virtual_screen is not None else VirtualTextualScreen(40, 80)
+        controller = board_controller
+        screen = virtual_screen
         super().__init__(controller, screen, 8, 5, 3)
 
     def _instructions_printout(self):
@@ -320,7 +321,7 @@ class Pilot15ViewDigits(Pilot15View):
         self._screen.set_cell(x, y, str(value), TextualColor.WHITE, TextualColor.BLACK)
 
 def main():
-    controller = Pilot15Controller()
+    controller = Puzzle15BoardController()
     screen = VirtualTextualScreen(67, 80)
     terminal_renderer = TerminalScreenRenderer(screen)
     view = Pilot15ViewBlocks(controller, screen)
