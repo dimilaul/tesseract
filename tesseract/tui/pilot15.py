@@ -1,4 +1,5 @@
 from typing import Optional
+import random
 
 from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController
@@ -11,6 +12,8 @@ from tesseract.textual_color import TextualColor
 from tesseract.board_status import BoardStatus
 
 class Pilot15Model(BoardModel):
+    DEFAULT_NUMBER_OF_SHUFFLE_MOVES = 5
+
     def __init__(self):
         super().__init__(2, 2, 2, 2)
         for x in range(0, 2):
@@ -20,6 +23,7 @@ class Pilot15Model(BoardModel):
                         value = self._initial_value(x, y, z, t)
                         self.set_cell(x, y, z, t, value)
         self._empty_cell_position = 15
+        self._number_of_shuffle_moves = self.DEFAULT_NUMBER_OF_SHUFFLE_MOVES
 
     def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
         return t * 8 + z * 4 + y * 2 + x + 1
@@ -125,8 +129,14 @@ class Pilot15Model(BoardModel):
         new_empty_position = self.coordinates_to_position(x, y, z, t)
         self._switch_empty_position(new_empty_position)
 
-    def shuffle(self)->None:
+    def transform(self, cmd: BoardCommand)->None:
+        self._array #TODO
         pass
+
+    def shuffle(self)->None:
+        for move in range(self._number_of_shuffle_moves):
+            cmd = random.sample(range(1, 9), 1)[0]
+            self.transform(cmd)
 
     def order(self)->None:
         pass
@@ -237,6 +247,7 @@ class Pilot15Controller(BoardController):
             return True
         if board_cmd == BoardCommand.SHUFFLE:
             self._board_model.shuffle()
+            self.emit_model_changed()
             return True
 
         if board_cmd == BoardCommand.ORDER:
