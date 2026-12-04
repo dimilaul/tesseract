@@ -16,6 +16,13 @@ class Pilot15Model(BoardModel):
 
     def __init__(self):
         super().__init__(2, 2, 2, 2)
+        self._number_of_shuffle_moves = self.DEFAULT_NUMBER_OF_SHUFFLE_MOVES
+        self._set_initial_array_values()
+
+    def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
+        return t * 8 + z * 4 + y * 2 + x + 1
+
+    def _set_initial_array_values(self)->None:
         for x in range(0, 2):
             for y in range(0, 2):
                 for z in range(0, 2):
@@ -23,10 +30,7 @@ class Pilot15Model(BoardModel):
                         value = self._initial_value(x, y, z, t)
                         self.set_cell(x, y, z, t, value)
         self._empty_cell_position = 15
-        self._number_of_shuffle_moves = self.DEFAULT_NUMBER_OF_SHUFFLE_MOVES
 
-    def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
-        return t * 8 + z * 4 + y * 2 + x + 1
 
     def is_solved(self) -> bool:
         for x in range(0, 2):
@@ -193,7 +197,7 @@ class Pilot15Model(BoardModel):
                 self.move(cmd)
 
     def order(self)->None:
-        pass
+        self._set_initial_array_values()
 
     def increase_shuffle_moves(self)->None:
         if self._number_of_shuffle_moves < 300:
@@ -287,7 +291,6 @@ class Pilot15Controller(BoardController):
             return True
         if board_cmd == BoardCommand.SHUFFLE:
             self._board_model.shuffle()
-            self.emit_model_changed()
             return True
 
         if board_cmd == BoardCommand.ORDER:
