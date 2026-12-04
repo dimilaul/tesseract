@@ -8,6 +8,7 @@ from tesseract.tui.terminal.terminal_screen import TerminalScreenRenderer
 from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
 from tesseract.textual_color import TextualColor
+from tesseract.board_status import BoardStatus
 
 class Pilot15Model(BoardModel):
     def __init__(self):
@@ -23,7 +24,7 @@ class Pilot15Model(BoardModel):
     def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
         return t * 8 + z * 4 + y * 2 + x + 1
 
-    def verify_if_solved(self) -> bool:
+    def is_solved(self) -> bool:
         for x in range(0, 2):
             for y in range(0, 2):
                 for z in range(0, 2):
@@ -32,6 +33,12 @@ class Pilot15Model(BoardModel):
                         if self.get_cell(x, y, z, t) != expected_value:
                             return False
         return True
+
+    def verify_and_report_solved(self)->None:
+        if self.is_solved():
+            self.set_status(BoardStatus.SOLVED)
+        else:
+            self.set_status(BoardStatus.GAMEPLAY)
 
     def can_move_up(self)->bool:
         _, y, _, _ = self.position_to_coordinates(self._empty_cell_position)
@@ -226,6 +233,7 @@ class Pilot15Controller(BoardController):
                 self._board_model.move_upsq()
             elif board_cmd == BoardCommand.MOVE_DOWNSQ:
                 self._board_model.move_downsq()
+            self._board_model.verify_and_report_solved()
             return True
         if board_cmd == BoardCommand.SHUFFLE:
             self._board_model.shuffle()

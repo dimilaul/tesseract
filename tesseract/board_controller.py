@@ -37,6 +37,16 @@ class BoardController:
         time.sleep(0.2)
         self._board_model.set_status(BoardStatus.GAMEPLAY)
         self.emit_model_changed()
+
+    def _report_solved(self, board_cmd):
+        self._board_model.set_status(BoardStatus.SOLVED)
+        self.emit_model_changed()
+
+    def _report_gameplay(self, board_cmd):
+        self._board_model.set_status(BoardStatus.GAMEPLAY)
+
+    def _report_lost(self, board_cmd):
+        self._board_model.set_status(BoardStatus.LOST)
     
     def process_command(self, board_cmd: BoardCommand)->None:
         if board_cmd == BoardCommand.NOP:

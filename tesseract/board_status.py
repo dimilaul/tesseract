@@ -5,3 +5,4 @@ class BoardStatus(Enum):
     GAMEPLAY = 1
     SOLVED = 2
     ILLEGAL_MOVE = 3
+    LOST = 4
