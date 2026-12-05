@@ -1,6 +1,6 @@
 
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
-from tesseract.tui.terminal.terminal_control import TerminalControl
+from tesseract.tui.terminal_control import TerminalControl
 from tesseract.screen_renderer import ScreenRenderer
 
 class TerminalScreenRenderer(ScreenRenderer):

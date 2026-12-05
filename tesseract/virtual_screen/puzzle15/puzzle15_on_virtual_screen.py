@@ -1,9 +1,9 @@
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 from tesseract.board_command import BoardCommand
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
-from tesseract.puzzle15.puzzle15_board_view import Puzzle15BlocksView, Puzzle15View
+from tesseract.virtual_screen.puzzle15.puzzle15_board_view import Puzzle15BlocksView, Puzzle15View
 
-class VirtualPuzzle15:
+class Puzzle15OnVirtualScreen:
     def __init__(self):
         self._controller = Puzzle15BoardController()
         self._screen = VirtualTextualScreen(67, 80)
