@@ -202,3 +202,12 @@ class Puzzle15BoardModel(BoardModel):
 
     def get_number_of_shuffle_moves(self)->int:
         return self._number_of_shuffle_moves
+
+    def neighbours_to_empty_position(self)->list[tuple[int, int, int, int]]:
+        neighbours = []
+        for neighbour in self._get_neighbour_positions(self._empty_cell_position):
+            neighbours.append(self.position_to_coordinates(neighbour))
+
+    def is_neighbour_to_empty_cell(self, x: int, y: int, z: int, t: int)->bool:
+        x0, y0, z0, t0 = self.position_to_coordinates(self._empty_cell_position)
+        return self.is_neighbour(x0, y0, z0, t0, x, y, z, t)

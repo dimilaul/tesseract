@@ -98,7 +98,7 @@ class VirtualScreenBoardView:
                         value_x_y_z_t: int = model.get_cell(x, y, square_x, square_y)
                         screen_position_x = square_corner_x + x * (self._cell_size + 1)
                         screen_position_y = square_corner_y + y * (self._cell_size + 1)
-                        self._render_cell_value(screen_position_x + 1, screen_position_y + 1, value_x_y_z_t)
+                        self._render_cell_value(screen_position_x + 1, screen_position_y + 1, value_x_y_z_t, x, y, square_x, square_y)
 
     @staticmethod
     def _grid_char(
@@ -201,7 +201,7 @@ class VirtualScreenBoardView:
         for i in range(0, len(text)):
             self._screen.set_cell(x + i, y, text[i], bg, fg)
 
-    def _render_cell_value(self, screen_x: int, screen_y: int, value: int) -> None:
+    def _render_cell_value(self, screen_x: int, screen_y: int, value: int, x: int, y: int, z: int, t: int)->None:
         # to be implemented in subclasses
         pass
 

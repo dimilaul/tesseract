@@ -71,14 +71,16 @@ class Puzzle15View(VirtualScreenBoardView):
         elif value == 0:
             self._draw_0(x, y, bg, fg)
 
-    def _render_cell_value(self, x: int, y: int, value: int):
+    def _render_cell_value(self, screen_x: int, screen_y: int, value: int, x: int, y: int, z: int, t: int)->None:
         fg = TextualColor.WHITE
         bg = TextualColor.BLACK
+        if self._board_controller.get_board_model().is_neighbour_to_empty_cell(x, y, z, t):
+            bg = TextualColor.CYAN
         if value > 9 and value != 16:
-            self._render_digit(x - 1, y + 1, 1, bg, fg)
-            self._render_digit(x + 4, y + 1, value - 10, bg, fg)
+            self._render_digit(screen_x - 1, screen_y + 1, 1, bg, fg)
+            self._render_digit(screen_x + 4, screen_y + 1, value - 10, bg, fg)
         elif value <= 9:
-            self._render_digit(x + 2, y + 1, value, bg, fg)
+            self._render_digit(screen_x + 2, screen_y + 1, value, bg, fg)
 
     def _draw_1(self, x: int, y: int, bg: TextualColor = TextualColor.BLACK, fg: TextualColor = TextualColor.WHITE):
         self.render_screen_cell(x+2, y, 1, bg, fg)

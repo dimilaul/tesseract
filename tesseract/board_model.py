@@ -49,4 +49,18 @@ class BoardModel:
     def get_cell(self, x, y, z, t)->int:
         position = self.coordinates_to_position(x, y, z, t)
         return self._array[position]
-        
+
+    def is_neighbour(self, x0: int, y0: int, z0: int, t0: int, x: int, y: int, z: int, t: int)->bool:
+        return abs(x - x0) + abs(y - y0) + abs(z - z0) + abs (t - t0) == 1
+
+
+    def _get_neighbour_positions(self, the_position: int)->list[int]:
+        x0, y0, z0, t0 = self.position_to_coordinates(the_position)
+        neighbours = []
+        for position in range(0, len(self._array)):
+            if position == the_position:
+                continue
+            x, y, z, t = self.position_to_coordinates(position)
+            if self.are_neighbours(x0, y0, z0, t0, x, y, z, t):
+                neighbours.append(position)
+        return neighbours
