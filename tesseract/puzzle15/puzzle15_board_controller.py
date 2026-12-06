@@ -13,7 +13,7 @@ class Puzzle15BoardController(BoardController):
     def reverse_controls(self)->None:
         self._to_flip = not self._to_flip
 
-    def flip_command(board_cmd: BoardCommand)->BoardCommand:
+    def flip_command(self, board_cmd: BoardCommand)->BoardCommand:
         if board_cmd == BoardCommand.MOVE_UP:
             return BoardCommand.MOVE_DOWN
         elif board_cmd == BoardCommand.MOVE_DOWN:
@@ -63,7 +63,7 @@ class Puzzle15BoardController(BoardController):
             return False
         if board_cmd == BoardCommand.REVERSE_CONTROLS:
             self.reverse_controls()
-            return False
+            return True
         if board_cmd in [BoardCommand.MOVE_UP,
                          BoardCommand.MOVE_DOWN,
                          BoardCommand.MOVE_LEFT,
@@ -75,7 +75,7 @@ class Puzzle15BoardController(BoardController):
                          ]:
             if self.should_flip_command():
                 reverse_board_cmd = self.flip_command(board_cmd)
-                if not self.is_legal(reverse_board_cmd):
+                if not self._board_model.allowed_move(reverse_board_cmd):
                     self._report_illegal_command(reverse_board_cmd)
                     return True
                 board_cmd = reverse_board_cmd
