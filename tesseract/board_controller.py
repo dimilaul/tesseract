@@ -12,7 +12,11 @@ class BoardController:
 
     def __init__(self, board_model: BoardModel):
         self._board_model = board_model
+        self._flat_view = False
         self._model_event_queue = EventQueue()
+
+    def is_flat(self)->bool:
+        return self._flat_view
         
     def get_board_model(self)->BoardModel:
         return self._board_model

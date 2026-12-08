@@ -65,7 +65,7 @@ class VirtualScreenBoardView:
             bg = TextualColor.GREEN
         self._screen.clear(bg)
         self._render_board_frame()
-        self._instructions_printout()
+        self._instructions_printout(self._is_flat())
 
     def get_board_model(self)->BoardModel:
         return self._board_controller.get_board_model()
@@ -89,9 +89,9 @@ class VirtualScreenBoardView:
             for square_y in range(0, model.get_size_y()):
                 square_corner_x, square_corner_y = self._get_square_corner(square_x, square_y)
                 self._render_board_square(square_x, square_y, square_corner_x, square_corner_y)
-                if square_y > 0 and self._cell_left_diag_span > 0:
+                if square_y > 0 and self._cell_left_diag_span > 0 and not self._board_controller.is_flat():
                     self._render_board_left_diagonal(square_x, square_y, square_corner_x, square_corner_y)
-                if square_x > 0 and self._cell_right_diag_span > 0:
+                if square_x > 0 and self._cell_right_diag_span > 0 and not self._board_controller.is_flat():
                     self._render_board_right_diagonal(square_x, square_y, square_corner_x, square_corner_y)
                 for x in range(0, model.get_size_z()):
                     for y in range(0, model.get_size_t()):
@@ -184,14 +184,20 @@ class VirtualScreenBoardView:
             diag_y = square_corner_y - i - 1
             self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
 
+    def _is_flat(self)->bool:
+        return self._board_controller.is_flat()
+
     def _get_square_corner(self, square_x, square_y):
         corner00x, corner00y = self._get_corner_00()
         square_s = self._square_size()
         square_corner_x = corner00x
         square_corner_y = corner00y
-        if self._cell_left_diag_span or self._cell_right_diag_span:
-            square_corner_x += square_x * (square_s + self._cell_right_diag_span) - square_y * (square_s + self._cell_left_diag_span)
-            square_corner_y += square_y * (self._cell_left_diag_span + square_s) + square_x * (self._cell_right_diag_span + square_s)
+
+        left_diag_span = self._cell_left_diag_span if not self._is_flat() else 0
+        right_diag_span = self._cell_right_diag_span if not self._is_flat() else 0
+        if (self._cell_left_diag_span or self._cell_right_diag_span) and not self._is_flat():
+            square_corner_x += square_x * (square_s + right_diag_span) - square_y * (square_s + left_diag_span)
+            square_corner_y += square_y * (left_diag_span + square_s) + square_x * (right_diag_span + square_s)
         else:
             square_corner_x += square_x * (square_s + 1)
             square_corner_y += square_y * (square_s + 1)

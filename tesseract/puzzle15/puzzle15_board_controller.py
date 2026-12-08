@@ -98,7 +98,8 @@ class Puzzle15BoardController(BoardController):
             return True
 
         if board_cmd == BoardCommand.FLAT_VIEW:
-            return False
+            self._flat_view = not self._flat_view
+            return True
 
         return False
 
