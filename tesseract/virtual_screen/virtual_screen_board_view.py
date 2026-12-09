@@ -211,6 +211,6 @@ class VirtualScreenBoardView:
         # to be implemented in subclasses
         pass
 
-    def _instructions_printout(self):
+    def _instructions_printout(self, is_flat: bool)->None:
         # to be implemented in subclasses
         pass
