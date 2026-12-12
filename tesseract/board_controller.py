@@ -33,6 +33,48 @@ class BoardController:
         return False
 
     def _apply_command(self, board_cmd: BoardCommand)->bool:
+        if board_cmd in [BoardCommand.MOVE_UP,
+                         BoardCommand.MOVE_DOWN,
+                         BoardCommand.MOVE_LEFT,
+                         BoardCommand.MOVE_RIGHT,
+                         BoardCommand.MOVE_UPSQ,
+                         BoardCommand.MOVE_DOWNSQ,
+                         BoardCommand.MOVE_LEFTSQ,
+                         BoardCommand.MOVE_RIGHTSQ
+                         ]:
+            if self.should_flip_command():
+                reverse_board_cmd = self.flip_command(board_cmd)
+                if not self._board_model.allowed_move(reverse_board_cmd):
+                    self._report_illegal_command(reverse_board_cmd)
+                    return True
+                board_cmd = reverse_board_cmd
+
+        if board_cmd in (BoardCommand.MOVE_LEFT,
+                         BoardCommand.MOVE_RIGHT,
+                         BoardCommand.MOVE_UP,
+                         BoardCommand.MOVE_DOWN,
+                         BoardCommand.MOVE_LEFTSQ,
+                         BoardCommand.MOVE_RIGHTSQ,
+                         BoardCommand.MOVE_UPSQ,
+                         BoardCommand.MOVE_DOWNSQ,
+                        ):
+            return self.move(board_cmd)
+        if board_cmd == BoardCommand.FLAT_VIEW:
+            return self.reverse_flat_view()
+        if board_cmd == BoardCommand.DECREASE_SHUFFLE:
+            return self.decrease_shuffle()
+        if board_cmd == BoardCommand.INCREASE_SHUFFLE:
+            return self.increase_shuffle()
+        if board_cmd == BoardCommand.MINUS_DIM:
+            return self.minus_dim()
+        if board_cmd == BoardCommand.PLUS_DIM:
+            return self.plus_dim()
+        if board_cmd == BoardCommand.TIMER:
+            return self.timer()
+        if board_cmd == BoardCommand.REVERSE_CONTROLS:
+            return self.reverse_controls()
+        if board_cmd == BoardCommand.NOP:
+            return False
         return False
 
     def _report_illegal_command(self, board_cmd):
@@ -62,3 +104,56 @@ class BoardController:
         else:
             self._report_illegal_command(board_cmd)
         self.emit_model_changed()
+
+    def reverse_controls(self)->None:
+        self._to_flip = not self._to_flip
+        return True
+
+    def flip_command(self, board_cmd: BoardCommand)->BoardCommand:
+        if board_cmd == BoardCommand.MOVE_UP:
+            return BoardCommand.MOVE_DOWN
+        elif board_cmd == BoardCommand.MOVE_DOWN:
+            return BoardCommand.MOVE_UP
+        elif board_cmd == BoardCommand.MOVE_LEFT:
+            return BoardCommand.MOVE_RIGHT
+        elif board_cmd == BoardCommand.MOVE_RIGHT:
+            return BoardCommand.MOVE_LEFT
+        elif board_cmd == BoardCommand.MOVE_UPSQ:
+            return BoardCommand.MOVE_DOWNSQ
+        elif board_cmd == BoardCommand.MOVE_DOWNSQ:
+            return BoardCommand.MOVE_UPSQ
+        elif board_cmd == BoardCommand.MOVE_LEFTSQ:
+            return BoardCommand.MOVE_RIGHTSQ
+        elif board_cmd == BoardCommand.MOVE_RIGHTSQ:
+            return BoardCommand.MOVE_LEFTSQ
+        else:
+            return board_cmd
+
+    def move(self, move_cmd: BoardCommand)->bool:
+        return False
+
+    def shuffle(self)->bool:
+        return False
+
+    def order(self)->bool:
+        return False
+
+    def timer(self)->bool:
+        return False
+
+    def minus_dim(self)->bool:
+        return False
+
+    def plus_dim(self)->bool:
+        return False
+
+    def increase_shuffle(self)->bool:
+        return False
+
+    def decrease_shuffle(self)->bool:
+        return False
+
+    def reverse_flat_view(self)->bool:
+        self._flat_view = not self._flat_view
+        return True
+

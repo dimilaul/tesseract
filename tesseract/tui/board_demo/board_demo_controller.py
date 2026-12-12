@@ -38,23 +38,21 @@ class BoardDemoController(BoardController):
             return
         super().process_command(board_cmd)
 
-    def _apply_command(self, board_cmd: BoardCommand) -> bool:
-        if board_cmd == BoardCommand.FLAT_VIEW:
-            self._flat_view = not self._flat_view
-            return True
 
+    def plus_dim(self):
         sizes = self._sizes()
         dimension_count = self._dimension_count()
 
-        if board_cmd == BoardCommand.PLUS_DIM:
-            if all(size == 0 for size in sizes):
-                sizes = [self._dimension_size, 1, 1, 1]
-            else:
-                sizes[dimension_count] = self._dimension_size
-        elif board_cmd == BoardCommand.MINUS_DIM:
-            sizes[dimension_count - 1] = 1
+        if all(size == 0 for size in sizes):
+            sizes = [self._dimension_size, 1, 1, 1]
         else:
-            return False
+            sizes[dimension_count] = self._dimension_size
+        self._board_model.set_dimensions(*sizes)
+        return True
 
+    def minus_dim(self):
+        sizes = self._sizes()
+        dimension_count = self._dimension_count()
+        sizes[dimension_count - 1] = 1
         self._board_model.set_dimensions(*sizes)
         return True
