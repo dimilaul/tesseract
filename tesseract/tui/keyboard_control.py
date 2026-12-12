@@ -52,6 +52,10 @@ class KeyboardControl:
             cmd = BoardCommand.INCREASE_SHUFFLE
         elif inp == ord('-'):
             cmd = BoardCommand.DECREASE_SHUFFLE
+        elif inp in (ord('p'), ord('P')):
+            cmd = BoardCommand.PLUS_DIM
+        elif inp in (ord('m'), ord('M')):
+            cmd = BoardCommand.MINUS_DIM
         return cmd
 
         

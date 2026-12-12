@@ -17,3 +17,5 @@ class BoardCommand(Enum):
     FLAT_VIEW = 13
     INCREASE_SHUFFLE = 14
     DECREASE_SHUFFLE = 15
+    PLUS_DIM = 16
+    MINUS_DIM = 17

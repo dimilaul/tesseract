@@ -11,7 +11,12 @@ def main():
 
     model = BoardDemoNopModel(3, 3, 1, 1)
     controller = BoardDemoController(model)
-    view = BoardDemoNopView(controller, screen)
+    view = BoardDemoNopView(
+        controller,
+        screen,
+        cell_left_diag_span=5,
+        cell_right_diag_span=3,
+    )
 
     _ = TerminalScreenRenderer(screen)
     view.render()
