@@ -1,5 +1,5 @@
 from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
-from tesseract.tui.board_demo.board_demo_nop_controller import BoardDemoNopController
+from tesseract.tui.board_demo.board_demo_controller import BoardDemoController
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 from tesseract.tui.terminal_screen import TerminalScreenRenderer
@@ -10,7 +10,7 @@ def main():
     screen = VirtualTextualScreen(60, 60)
 
     model = BoardDemoNopModel(3, 3, 1, 1)
-    controller = BoardDemoNopController(model)
+    controller = BoardDemoController(model)
     view = BoardDemoNopView(controller, screen)
 
     _ = TerminalScreenRenderer(screen)

@@ -74,10 +74,12 @@ class VirtualScreenBoardView:
     def _square_size(self) -> int:
         square_size = (self._cell_size + 1) * self.get_board_model().get_size_x() + 1 
         return square_size
-    
+
+    def _square_height(self) -> int:
+        return (self._cell_size + 1) * self.get_board_model().get_size_y() + 1
 
     def _get_corner_00(self) -> int:
-        corner_00x = (self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_size()) + 1
+        corner_00x = max(0, self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_size()) + 1
         corner_00y = 1
         return (corner_00x, corner_00y)
 
@@ -85,16 +87,16 @@ class VirtualScreenBoardView:
         model = self._board_controller.get_board_model()
         square_s = self._square_size()
         corner00x, corner00y = self._get_corner_00()
-        for square_x in range(0, model.get_size_x()):
-            for square_y in range(0, model.get_size_y()):
+        for square_x in range(0, model.get_size_z()):
+            for square_y in range(0, model.get_size_t()):
                 square_corner_x, square_corner_y = self._get_square_corner(square_x, square_y)
                 self._render_board_square(square_x, square_y, square_corner_x, square_corner_y)
                 if square_y > 0 and self._cell_left_diag_span > 0 and not self._board_controller.is_flat():
                     self._render_board_left_diagonal(square_x, square_y, square_corner_x, square_corner_y)
                 if square_x > 0 and self._cell_right_diag_span > 0 and not self._board_controller.is_flat():
                     self._render_board_right_diagonal(square_x, square_y, square_corner_x, square_corner_y)
-                for x in range(0, model.get_size_z()):
-                    for y in range(0, model.get_size_t()):
+                for x in range(0, model.get_size_x()):
+                    for y in range(0, model.get_size_y()):
                         value_x_y_z_t: int = model.get_cell(x, y, square_x, square_y)
                         screen_position_x = square_corner_x + x * (self._cell_size + 1)
                         screen_position_y = square_corner_y + y * (self._cell_size + 1)
@@ -135,19 +137,20 @@ class VirtualScreenBoardView:
     ) -> None:
         step_x = self._cell_size + 1
         step_y = self._cell_size + 1
-        square_s = self._square_size()
+        square_w = self._square_size()
+        square_h = self._square_height()
         screen_w = self._screen.get_width()
         screen_h = self._screen.get_height()
 
-        for ly in range(square_s):
+        for ly in range(square_h):
             sy = corner_on_screen_y + ly
             if not (0 <= sy < screen_h):
                 continue
-            for lx in range(square_s):
+            for lx in range(square_w):
                 sx = corner_on_screen_x + lx
                 if not (0 <= sx < screen_w):
                     continue
-                ch = self._grid_char(lx, ly, square_s, square_s, step_x, step_y)
+                ch = self._grid_char(lx, ly, square_w, square_h, step_x, step_y)
                 self._screen.set_cell(sx, sy, ch, TextualColor.BLACK, TextualColor.WHITE)
 
 
@@ -189,18 +192,19 @@ class VirtualScreenBoardView:
 
     def _get_square_corner(self, square_x, square_y):
         corner00x, corner00y = self._get_corner_00()
-        square_s = self._square_size()
+        square_w = self._square_size()
+        square_h = self._square_height()
         square_corner_x = corner00x
         square_corner_y = corner00y
 
         left_diag_span = self._cell_left_diag_span if not self._is_flat() else 0
         right_diag_span = self._cell_right_diag_span if not self._is_flat() else 0
         if (self._cell_left_diag_span or self._cell_right_diag_span) and not self._is_flat():
-            square_corner_x += square_x * (square_s + right_diag_span) - square_y * (square_s + left_diag_span)
-            square_corner_y += square_y * (left_diag_span + square_s) + square_x * (right_diag_span + square_s)
+            square_corner_x += square_x * (square_w + right_diag_span) - square_y * (square_w + left_diag_span)
+            square_corner_y += square_y * (left_diag_span + square_h) + square_x * (right_diag_span + square_h)
         else:
-            square_corner_x += square_x * (square_s + 1)
-            square_corner_y += square_y * (square_s + 1)
+            square_corner_x += square_x * (square_w + 1)
+            square_corner_y += square_y * (square_h + 1)
         return (square_corner_x, square_corner_y)
 
     def print_on_screen(self, x, y, bg, fg, text):

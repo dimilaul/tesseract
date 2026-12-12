@@ -37,10 +37,21 @@ class BoardModel:
         return self._status
         
     def position_to_coordinates(self, position: int)->tuple[int, int, int, int]:
-        return (position // 8, position % 8 // 4, position % 4 // 2, position % 2)
+        stride_z = self._size_t
+        stride_y = self._size_z * stride_z
+        stride_x = self._size_y * stride_y
+        if stride_x == 0:
+            raise IndexError("Board has no cells")
+        x = position // stride_x
+        rem = position % stride_x
+        y = rem // stride_y
+        rem %= stride_y
+        z = rem // stride_z
+        t = rem % stride_z
+        return (x, y, z, t)
 
     def coordinates_to_position(self, x: int, y: int, z: int, t: int)->int:
-        return x * 8 + y * 4 + z * 2 + t
+        return ((x * self._size_y + y) * self._size_z + z) * self._size_t + t
 
     def set_cell(self, x, y, z, t, value):
         position = self.coordinates_to_position(x, y, z, t)
