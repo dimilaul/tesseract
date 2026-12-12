@@ -3,8 +3,8 @@ from tesseract.board_command import BoardCommand
 from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
 
 class Puzzle15BoardController(BoardController):
-    def __init__(self):
-        super().__init__(Puzzle15BoardModel())
+    def __init__(self, model: Puzzle15BoardModel):
+        super().__init__(model)
         self._to_flip = False
 
     def should_flip_command(self)->bool:
@@ -27,7 +27,7 @@ class Puzzle15BoardController(BoardController):
                          BoardCommand.MOVE_UPSQ,
                          BoardCommand.MOVE_DOWNSQ,
                          BoardCommand.MOVE_LEFTSQ,
-                         BoardCommand.MOVE_RIGHTSQ
+                         BoardCommand.MOVE_RIGHTSQ,
                          ]:
             if self.should_flip_command():
                 board_cmd = self.flip_command(board_cmd)

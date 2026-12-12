@@ -5,7 +5,7 @@ def test_board_screen_math_15():
     from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 
     screen = VirtualTextualScreen(70, 80)
-    puzzle15_controller = Puzzle15BoardController()
+    puzzle15_controller = Puzzle15BoardController(Puzzle15BoardModel())
     puzzle15_view = Puzzle15View(puzzle15_controller, screen)
 
     assert puzzle15_view._square_size() == 19

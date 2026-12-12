@@ -3,6 +3,7 @@ from tesseract.board_controller import BoardController
 from tesseract.board_model import BoardModel
 from tesseract.board_status import BoardStatus
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
+from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
 from tesseract.tui.board_demo.board_demo_controller import BoardDemoController
 from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
@@ -125,7 +126,7 @@ def test_plus_minus_dim_keyboard_mapping_and_controller_legality():
     assert default_controller.is_legal(BoardCommand.PLUS_DIM) is False
     assert default_controller.is_legal(BoardCommand.MINUS_DIM) is False
 
-    puzzle15_controller = Puzzle15BoardController()
+    puzzle15_controller = Puzzle15BoardController(Puzzle15BoardModel())
     assert puzzle15_controller.is_legal(BoardCommand.PLUS_DIM) is False
     assert puzzle15_controller.is_legal(BoardCommand.MINUS_DIM) is False
 
