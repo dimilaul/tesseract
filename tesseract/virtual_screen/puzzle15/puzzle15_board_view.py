@@ -67,7 +67,7 @@ class Puzzle15View(VirtualScreenBoardView):
             self.print_on_screen(51, 3, TextualColor.BLACK, TextualColor.GREEN, "Press O to restore the order")
             self.print_on_screen(51, 4, TextualColor.BLACK, TextualColor.GREEN, "                            ")
             self.print_on_screen(51, 5, TextualColor.BLACK, TextualColor.GREEN, "Press R to reverse controls ")
-            self.print_on_screen(51, 6, TextualColor.BLACK, TextualColor.GREEN, "and move the empty cell     ")
+            self.print_on_screen(51, 6, TextualColor.BLACK, TextualColor.GREEN, "from filled to empty cell   ")
         else:
             self.print_on_screen(1, 50, TextualColor.BLACK, TextualColor.GREEN, "Press Enter or Space        ")
             self.print_on_screen(1, 51, TextualColor.BLACK, TextualColor.GREEN, "to shuffle                  ")
@@ -75,7 +75,7 @@ class Puzzle15View(VirtualScreenBoardView):
             self.print_on_screen(1, 53, TextualColor.BLACK, TextualColor.GREEN, "Press O to restore the order")
             self.print_on_screen(1, 54, TextualColor.BLACK, TextualColor.GREEN, "                            ")
             self.print_on_screen(1, 55, TextualColor.BLACK, TextualColor.GREEN, "Press R to reverse controls ")
-            self.print_on_screen(1, 56, TextualColor.BLACK, TextualColor.GREEN, "and move the empty cell     ")
+            self.print_on_screen(1, 56, TextualColor.BLACK, TextualColor.GREEN, "from filled to empty cell   ")
 
 
         self.print_on_screen(60, 50, TextualColor.BLACK, TextualColor.WHITE, "Cells next to the   ")
@@ -84,16 +84,18 @@ class Puzzle15View(VirtualScreenBoardView):
         self.print_on_screen(77, 51, TextualColor.BLACK, TextualColor.WHITE, "   ")
         self.print_on_screen(60, 52, TextualColor.BLACK, TextualColor.WHITE, "                    ")        
         self.print_on_screen(60, 53, TextualColor.BLACK, TextualColor.GREEN, f"Shuffle moves: {self._board_controller._board_model.get_number_of_shuffle_moves():3}  ")
-        self.print_on_screen(60, 54, TextualColor.BLACK, TextualColor.GREEN, "                    ")        
-        self.print_on_screen(60, 55, TextualColor.BLACK, TextualColor.GREEN, "The correct order is")
-        self.print_on_screen(60, 56, TextualColor.BLACK, TextualColor.GREEN, "                    ")
-        self.print_on_screen(60, 57, TextualColor.BLACK, TextualColor.GREEN, "                    ")
-        self.print_on_screen(60, 58, TextualColor.GREEN, TextualColor.WHITE, "  1  2        ")
-        self.print_on_screen(60, 59, TextualColor.GREEN, TextualColor.WHITE, "  3  4    5  6")
-        self.print_on_screen(60, 60, TextualColor.GREEN, TextualColor.WHITE, "          7  8")
-        self.print_on_screen(60, 61, TextualColor.GREEN, TextualColor.WHITE, " 9 10         ")
-        self.print_on_screen(60, 62, TextualColor.GREEN, TextualColor.WHITE, "11 12   13 14 ")
-        self.print_on_screen(60, 63, TextualColor.GREEN, TextualColor.WHITE, "        15    ")
+        self.print_on_screen(60, 54, TextualColor.BLACK, TextualColor.GREEN, "                    ")    
+
+        if self.is_4d():    
+            self.print_on_screen(60, 55, TextualColor.GREEN, TextualColor.WHITE, "The correct order is")
+            self.print_on_screen(60, 56, TextualColor.GREEN, TextualColor.WHITE, "                    ")
+            self.print_on_screen(60, 57, TextualColor.GREEN, TextualColor.WHITE, "                    ")
+            self.print_on_screen(60, 58, TextualColor.GREEN, TextualColor.WHITE, "  1  2              ")
+            self.print_on_screen(60, 59, TextualColor.GREEN, TextualColor.WHITE, "  3  4    5  6      ")
+            self.print_on_screen(60, 60, TextualColor.GREEN, TextualColor.WHITE, "          7  8      ")
+            self.print_on_screen(60, 61, TextualColor.GREEN, TextualColor.WHITE, " 9 10               ")
+            self.print_on_screen(60, 62, TextualColor.GREEN, TextualColor.WHITE, "11 12   13 14       ")
+            self.print_on_screen(60, 63, TextualColor.GREEN, TextualColor.WHITE, "        15          ")
 
 
     def _render_digit(self, x: int, y: int, value: int, bg: TextualColor, fg: TextualColor):
