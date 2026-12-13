@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 from tesseract.tui.terminal_control import TerminalControl

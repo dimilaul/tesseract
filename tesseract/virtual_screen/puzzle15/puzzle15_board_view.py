@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
 from tesseract.virtual_screen.virtual_screen_board_view import VirtualScreenBoardView
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen

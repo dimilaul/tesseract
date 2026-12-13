@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from tesseract.board_model import BoardModel
 
 class BoardDemoNopModel(BoardModel):

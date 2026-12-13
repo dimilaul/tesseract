@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from collections import deque
 from typing import Any, Callable, Optional
 

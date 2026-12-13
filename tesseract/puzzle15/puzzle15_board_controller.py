@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel

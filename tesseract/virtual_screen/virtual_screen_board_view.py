@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from enum import Enum
 from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController

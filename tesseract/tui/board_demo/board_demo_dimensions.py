@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Dimi Laul
+
 from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
 from tesseract.tui.board_demo.board_demo_controller import BoardDemoController
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
