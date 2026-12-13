@@ -26,10 +26,20 @@ class VirtualScreenBoardView:
         self._event_queue = board_controller.get_event_queue()
         self._gap_x = 0 if self._cell_right_diag_span else 1
         self._gap_y = 0 if self._cell_left_diag_span else 1
+
+        self._shift_x = 0
+        self._shift_y = 0
+
         if self._event_queue is not None:
             self._event_queue.subscribe(self._on_model_changed)
 
         self.clear()
+
+    def set_shift_x(self, shift_x: int)->None:
+        self._shift_x = shift_x
+
+    def set_shift_y(self, shift_y: int)->None:
+        self._shift_y = shift_y
 
     def _on_model_changed(self, event: ModelChangedEvent) -> None:
         if not isinstance(event, ModelChangedEvent):
@@ -81,12 +91,11 @@ class VirtualScreenBoardView:
     def _get_corner_00(self) -> int:
         corner_00x = max(0, self.get_board_model().get_size_t() - 1) * (self._cell_left_diag_span + self._square_size()) + 1
         corner_00y = 1
-        return (corner_00x, corner_00y)
+        return (corner_00x + self._shift_x, corner_00y + self._shift_y)
 
     def _render_board_frame(self):
         model = self._board_controller.get_board_model()
         square_s = self._square_size()
-        corner00x, corner00y = self._get_corner_00()
         for square_x in range(0, model.get_size_z()):
             for square_y in range(0, model.get_size_t()):
                 square_corner_x, square_corner_y = self._get_square_corner(square_x, square_y)
@@ -205,7 +214,7 @@ class VirtualScreenBoardView:
         else:
             square_corner_x += square_x * (square_w + 1)
             square_corner_y += square_y * (square_h + 1)
-        return (square_corner_x, square_corner_y)
+        return (square_corner_x + self._shift_x, square_corner_y + self._shift_y)
 
     def print_on_screen(self, x, y, bg, fg, text):
         for i in range(0, len(text)):

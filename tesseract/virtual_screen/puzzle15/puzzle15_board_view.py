@@ -9,49 +9,56 @@ class Puzzle15View(VirtualScreenBoardView):
         board_controller: Puzzle15BoardController,
         virtual_screen: VirtualTextualScreen = None,
     ):
-        controller = board_controller
-        screen = virtual_screen
-        super().__init__(controller, screen, 8, 5, 3)
+        super().__init__(board_controller, virtual_screen, 8, 5, 3)
+        if not self.is_4d():
+            self._shift_x = 13
+
+    def is_4d(self)->bool:
+        return self.get_board_model().get_size_t() > 1 and self.get_board_model().get_size_z() > 1
 
     def _instructions_printout(self, is_flat=False):
         self.print_on_screen(1,  1, TextualColor.BLACK, TextualColor.GREEN, "Use arrow keys.         ")
         self.print_on_screen(1,  2, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces     ")
         self.print_on_screen(1,  3, TextualColor.BLACK, TextualColor.GREEN, "inside the square     ")
-        self.print_on_screen(1,  4, TextualColor.BLACK, TextualColor.GREEN, "                     ")
-        self.print_on_screen(1,  5, TextualColor.BLACK, TextualColor.GREEN, "Use WASD keys.      ")
-        self.print_on_screen(1,  6, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces ")
-        self.print_on_screen(1,  7, TextualColor.BLACK, TextualColor.GREEN, "from square       ")
-        self.print_on_screen(1,  8, TextualColor.BLACK, TextualColor.GREEN, "to square.       ")
-        self.print_on_screen(1,  9, TextualColor.BLACK, TextualColor.GREEN, "                ")
-        self.print_on_screen(1, 10, TextualColor.BLACK, TextualColor.GREEN, "Directions:    ")
-        self.print_on_screen(1, 11, TextualColor.BLACK, TextualColor.GREEN, "              ")
-        if is_flat:
-            self.print_on_screen(1, 12, TextualColor.BLACK, TextualColor.GREEN, "     W                  ")
-            self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, "                        ")
-            self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, " A       S              ")
-            self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "                        ")
-            self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, "     D                  ")
-            self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "                        ")
 
-        else:
-            self.print_on_screen(1, 12, TextualColor.BLACK, TextualColor.GREEN, "A    W       ")
-            self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, " \\  /       ")
-            self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, "  \\/       ")
-            self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "  /\\      ")
-            self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, " /  \\    ")
-            self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "S    D  ")
+        if self.is_4d():
+            self.print_on_screen(1,  4, TextualColor.BLACK, TextualColor.GREEN, "                     ")
+            self.print_on_screen(1,  5, TextualColor.BLACK, TextualColor.GREEN, "Use WASD keys.      ")
+            self.print_on_screen(1,  6, TextualColor.BLACK, TextualColor.GREEN, "to move the pieces ")
+            self.print_on_screen(1,  7, TextualColor.BLACK, TextualColor.GREEN, "from square       ")
+            self.print_on_screen(1,  8, TextualColor.BLACK, TextualColor.GREEN, "to square.       ")
+            self.print_on_screen(1,  9, TextualColor.BLACK, TextualColor.GREEN, "                ")
+            self.print_on_screen(1, 10, TextualColor.BLACK, TextualColor.GREEN, "Directions:    ")
+            self.print_on_screen(1, 11, TextualColor.BLACK, TextualColor.GREEN, "              ")
+
+            if is_flat:
+                self.print_on_screen(1, 12, TextualColor.BLACK, TextualColor.GREEN, "     W                  ")
+                self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, "                        ")
+                self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, " A       S              ")
+                self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "                        ")
+                self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, "     D                  ")
+                self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "                        ")
+
+            else:
+                self.print_on_screen(1, 12, TextualColor.BLACK, TextualColor.GREEN, "A    W       ")
+                self.print_on_screen(1, 13, TextualColor.BLACK, TextualColor.GREEN, " \\  /       ")
+                self.print_on_screen(1, 14, TextualColor.BLACK, TextualColor.GREEN, "  \\/       ")
+                self.print_on_screen(1, 15, TextualColor.BLACK, TextualColor.GREEN, "  /\\      ")
+                self.print_on_screen(1, 16, TextualColor.BLACK, TextualColor.GREEN, " /  \\    ")
+                self.print_on_screen(1, 17, TextualColor.BLACK, TextualColor.GREEN, "S    D  ")
 
         if is_flat:
             self.print_on_screen(24,  2, TextualColor.BLACK, TextualColor.GREEN, " ")
             self.print_on_screen(23,  3, TextualColor.BLACK, TextualColor.GREEN, "  ")
-            self.print_on_screen(22,  4, TextualColor.BLACK, TextualColor.GREEN, "   ")
-            self.print_on_screen(21,  5, TextualColor.BLACK, TextualColor.GREEN, "    ")
-            self.print_on_screen(20,  6, TextualColor.BLACK, TextualColor.GREEN, "     ")
-            self.print_on_screen(19,  7, TextualColor.BLACK, TextualColor.GREEN, "      ")
-            self.print_on_screen(18,  8, TextualColor.BLACK, TextualColor.GREEN, "       ")
-            self.print_on_screen(17,  9, TextualColor.BLACK, TextualColor.GREEN, "        ")
-            self.print_on_screen(16, 10, TextualColor.BLACK, TextualColor.GREEN, "         ")
-            self.print_on_screen(15, 11, TextualColor.BLACK, TextualColor.GREEN, "          ")
+            if self.is_4d():
+                self.print_on_screen(22,  4, TextualColor.BLACK, TextualColor.GREEN, "   ")
+                self.print_on_screen(21,  5, TextualColor.BLACK, TextualColor.GREEN, "    ")
+                self.print_on_screen(20,  6, TextualColor.BLACK, TextualColor.GREEN, "     ")
+                self.print_on_screen(19,  7, TextualColor.BLACK, TextualColor.GREEN, "      ")
+                self.print_on_screen(18,  8, TextualColor.BLACK, TextualColor.GREEN, "       ")
+                self.print_on_screen(17,  9, TextualColor.BLACK, TextualColor.GREEN, "        ")
+                self.print_on_screen(16, 10, TextualColor.BLACK, TextualColor.GREEN, "         ")
+                self.print_on_screen(15, 11, TextualColor.BLACK, TextualColor.GREEN, "          ")
 
         if not is_flat:        
             self.print_on_screen(51, 0, TextualColor.BLACK, TextualColor.GREEN, "Press Enter or Space        ")
