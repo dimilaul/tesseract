@@ -2,9 +2,11 @@ from tesseract.tui.terminal_screen import TerminalScreenRenderer
 from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
 from tesseract.virtual_screen.puzzle15.puzzle15_on_virtual_screen import Puzzle15OnVirtualScreen
+from tesseract.puzzle15.puzzle15_board_model_4d import Puzzle15BoardModel4D
 
 def main():
-    puzzle15 = Puzzle15OnVirtualScreen()
+    model = Puzzle15BoardModel4D()
+    puzzle15 = Puzzle15OnVirtualScreen(model)
     _ = TerminalScreenRenderer(puzzle15.get_screen())
     puzzle15.render_view()
     
