@@ -7,29 +7,29 @@ from tesseract.board_command import BoardCommand
 class Puzzle15BoardModel(BoardModel):
     DEFAULT_NUMBER_OF_SHUFFLE_MOVES = 5
 
-    def __init__(self):
-        super().__init__(2, 2, 2, 2)
+    def __init__(self, size_x, size_y, size_z, size_t):
+        super().__init__(size_x, size_y, size_z, size_t)
         self._number_of_shuffle_moves = self.DEFAULT_NUMBER_OF_SHUFFLE_MOVES
         self._set_initial_array_values()
 
     def _initial_value(self, x: int, y: int, z: int, t: int) -> int:
-        return t * 8 + z * 4 + y * 2 + x + 1
+        return t * self._size_z * self._size_y * self._size_x + z * self._size_y * self._size_x + y * self._size_x + x + 1
 
     def _set_initial_array_values(self)->None:
-        for x in range(0, 2):
-            for y in range(0, 2):
-                for z in range(0, 2):
-                    for t in range(0, 2):
+        for x in range(0, self._size_x):
+            for y in range(0, self._size_y):
+                for z in range(0, self._size_z):
+                    for t in range(0, self._size_t):
                         value = self._initial_value(x, y, z, t)
                         self.set_cell(x, y, z, t, value)
         self._empty_cell_position = 15
 
 
     def is_solved(self) -> bool:
-        for x in range(0, 2):
-            for y in range(0, 2):
-                for z in range(0, 2):
-                    for t in range(0, 2):
+        for x in range(0, self._size_x):
+            for y in range(0, self._size_y):
+                for z in range(0, self._size_z):
+                    for t in range(0, self._size_t):
                         expected_value = self._initial_value(x, y, z, t)
                         if self.get_cell(x, y, z, t) != expected_value:
                             return False
@@ -185,6 +185,7 @@ class Puzzle15BoardModel(BoardModel):
     
     def shuffle(self)->None:
         for move in range(self._number_of_shuffle_moves):
+            range_size = 8 if self._size_x == 2 else 4
             cmd = self._choose_random_command(random.sample(range(8), 1)[0])
             if self.allowed_move(cmd):
                 self.move(cmd)

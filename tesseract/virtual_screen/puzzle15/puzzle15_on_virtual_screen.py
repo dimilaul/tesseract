@@ -5,8 +5,10 @@ from tesseract.puzzle15.puzzle15_board_model_4d import Puzzle15BoardModel
 from tesseract.virtual_screen.puzzle15.puzzle15_board_view import Puzzle15BlocksView, Puzzle15View
 
 class Puzzle15OnVirtualScreen:
-    def __init__(self, model: Puzzle15BoardModel):
+    def __init__(self, model: Puzzle15BoardModel, flat_view: bool = False):
         self._controller = Puzzle15BoardController(model)
+        if flat_view:
+            self._controller.reverse_flat_view()
         self._screen = VirtualTextualScreen(67, 80)
         self._view = Puzzle15BlocksView(self._controller, self._screen)
 
