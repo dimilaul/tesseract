@@ -75,6 +75,8 @@ class BoardController:
             return self.reverse_controls()
         if board_cmd == BoardCommand.SHUFFLE:
             return self.shuffle()
+        if board_cmd == BoardCommand.ORDER:
+            return self.order()
         if board_cmd == BoardCommand.NOP:
             return False
         return False
