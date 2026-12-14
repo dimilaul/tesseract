@@ -4,13 +4,13 @@
 from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
 from tesseract.tui.board_demo.board_demo_controller import BoardDemoController
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 from tesseract.tui.terminal_screen import TerminalScreenRenderer
 from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.board_command import BoardCommand
 
 def main():
-    screen = VirtualTextualScreen(60, 60)
+    screen = VirtualTextScreen(60, 60)
 
     model = BoardDemoNopModel(3, 3, 1, 1)
     controller = BoardDemoController(model)

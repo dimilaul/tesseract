@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Dimi Laul
 
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 from tesseract.board_command import BoardCommand
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
 from tesseract.puzzle15.puzzle15_board_model_4d import Puzzle15BoardModel
@@ -12,10 +12,10 @@ class Puzzle15OnVirtualScreen:
         self._controller = Puzzle15BoardController(model)
         if flat_view:
             self._controller.reverse_flat_view()
-        self._screen = VirtualTextualScreen(67, 80)
+        self._screen = VirtualTextScreen(67, 80)
         self._view = Puzzle15BlocksView(self._controller, self._screen)
 
-    def get_screen(self)->VirtualTextualScreen:
+    def get_screen(self)->VirtualTextScreen:
         return self._screen
 
     def get_controller(self)->Puzzle15BoardController:

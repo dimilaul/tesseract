@@ -17,7 +17,7 @@ class ModelChangedEvent(Event):
 
 
 class ScreenUpdatedEvent(Event):
-    """Event emitted when a VirtualTextualScreen is rendered."""
+    """Event emitted when a VirtualTextScreen is rendered."""
 
     def __init__(self, screen: Optional[Any] = None):
         self.screen = screen

@@ -2,12 +2,12 @@
 # Copyright (c) 2026, Dimi Laul
 
 
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 from tesseract.tui.terminal_control import TerminalControl
 from tesseract.screen_renderer import ScreenRenderer
 
 class TerminalScreenRenderer(ScreenRenderer):
-    def __init__(self, screen: VirtualTextualScreen):
+    def __init__(self, screen: VirtualTextScreen):
         super().__init__(screen)
         self._terminal_control = TerminalControl()
         self.clear()

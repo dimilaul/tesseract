@@ -3,14 +3,14 @@
 
 from tesseract.puzzle15.puzzle15_board_controller import Puzzle15BoardController
 from tesseract.virtual_screen.virtual_screen_board_view import VirtualScreenBoardView
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 from tesseract.virtual_screen.text_color import TextColor
 
 class Puzzle15View(VirtualScreenBoardView):
     def __init__(
         self,
         board_controller: Puzzle15BoardController,
-        virtual_screen: VirtualTextualScreen = None,
+        virtual_screen: VirtualTextScreen = None,
     ):
         super().__init__(board_controller, virtual_screen, 8, 5, 3)
         if not self.is_4d():

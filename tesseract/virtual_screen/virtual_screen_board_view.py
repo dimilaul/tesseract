@@ -6,7 +6,7 @@ from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.event_queue import ModelChangedEvent
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 from tesseract.virtual_screen.text_color import TextColor
 from tesseract.board_status import BoardStatus
 
@@ -16,7 +16,7 @@ class VirtualScreenBoardView:
     """
     def __init__(self,
         board_controller: BoardController,
-        virtual_screen: VirtualTextualScreen,
+        virtual_screen: VirtualTextScreen,
         cell_size: int = 1,
         cell_left_diag_span: int = 0,
         cell_right_diag_span: int = 0):
@@ -67,7 +67,7 @@ class VirtualScreenBoardView:
     def report_illegal_command(self, board_cmd: BoardCommand)->None:
         pass
         
-    def get_screen(self)->VirtualTextualScreen:
+    def get_screen(self)->VirtualTextScreen:
         return self._screen
 
     def _render_board(self):

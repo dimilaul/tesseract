@@ -11,7 +11,7 @@ from tesseract.board_command import BoardCommand
 from tesseract.virtual_screen.virtual_screen_board_view import VirtualScreenBoardView
 
 from tesseract.tui.terminal_screen import TerminalScreenRenderer
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 
 from tesseract.tui.keyboard_control import KeyboardControl
 
@@ -96,7 +96,7 @@ class SnakeTui:
             self._size_t = dimensions[3]
         self._model = SnakeModel(self._size_x, self._size_y, self._size_z, self._size_t)
         self._controller = SnakeController(self._model)
-        self._screen = VirtualTextualScreen(80, 73)
+        self._screen = VirtualTextScreen(80, 73)
         self._view = SnakeView(self._controller, self._screen, cell_left_diag_span=2, cell_right_diag_span=1)
     
         _ = TerminalScreenRenderer(self._screen)

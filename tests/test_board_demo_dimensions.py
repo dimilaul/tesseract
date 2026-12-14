@@ -9,7 +9,7 @@ from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
 from tesseract.tui.keyboard_control import KeyboardControl
 from tesseract.virtual_screen.text_color import TextColor
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 
 
 def _model_dimensions(model: BoardDemoNopModel) -> tuple[int, int, int, int]:
@@ -21,7 +21,7 @@ def _model_dimensions(model: BoardDemoNopModel) -> tuple[int, int, int, int]:
     )
 
 
-def _rendered_rows(screen: VirtualTextualScreen) -> list[str]:
+def _rendered_rows(screen: VirtualTextScreen) -> list[str]:
     return [
         "".join(screen.get_cell(x, y)[0] for x in range(screen.get_width()))
         for y in range(screen.get_height())
@@ -55,7 +55,7 @@ def test_board_demo_allows_zero_dimensions_with_1x1x1x1_model():
 
 
 def test_board_demo_zero_dimensions_initial_model_draws_single_cell():
-    screen = VirtualTextualScreen(10, 10)
+    screen = VirtualTextScreen(10, 10)
     model = BoardDemoNopModel(1, 1, 1, 1)
     controller = BoardDemoController(model)
     view = BoardDemoNopView(controller, screen)
@@ -93,7 +93,7 @@ def test_board_demo_zero_dimensions_initial_model_draws_single_cell():
 
 
 def test_board_demo_stepping_to_zero_dimensions_renders_one_1x1_square():
-    screen = VirtualTextualScreen(60, 60)
+    screen = VirtualTextScreen(60, 60)
     model = BoardDemoNopModel(3, 3, 1, 1)
     controller = BoardDemoController(model)
     view = BoardDemoNopView(controller, screen)
@@ -132,7 +132,7 @@ def test_plus_minus_dim_keyboard_mapping_and_controller_legality():
 
 
 def test_board_demo_flat_view_toggles_like_puzzle15():
-    screen = VirtualTextualScreen(60, 60)
+    screen = VirtualTextScreen(60, 60)
     model = BoardDemoNopModel(3, 3, 3, 3)
     controller = BoardDemoController(model)
     view = BoardDemoNopView(

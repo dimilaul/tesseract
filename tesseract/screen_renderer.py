@@ -4,13 +4,13 @@
 from typing import Optional
 
 from tesseract.event_queue import EventQueue, ScreenUpdatedEvent
-from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
+from tesseract.virtual_screen.virtual_text_screen import VirtualTextScreen
 
 
 class ScreenRenderer:
     """Base renderer listening to ScreenUpdatedEvent on a screen event queue."""
 
-    def __init__(self, screen: VirtualTextualScreen):
+    def __init__(self, screen: VirtualTextScreen):
         self._screen = screen
         self._event_queue = screen.get_event_queue()
         if self._event_queue is not None:
@@ -23,7 +23,7 @@ class ScreenRenderer:
             return
         self.render()
 
-    def get_screen(self) -> VirtualTextualScreen:
+    def get_screen(self) -> VirtualTextScreen:
         return self._screen
 
     def get_event_queue(self) -> Optional[EventQueue]:

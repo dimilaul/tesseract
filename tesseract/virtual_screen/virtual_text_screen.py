@@ -4,7 +4,7 @@
 from tesseract.event_queue import EventQueue, ScreenUpdatedEvent
 from tesseract.virtual_screen.text_color import TextColor
 
-class VirtualTextualScreen:
+class VirtualTextScreen:
     """
     Textual representation of the screen
     """
