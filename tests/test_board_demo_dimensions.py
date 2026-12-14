@@ -8,7 +8,7 @@ from tesseract.tui.board_demo.board_demo_controller import BoardDemoController
 from tesseract.tui.board_demo.board_demo_nop_model import BoardDemoNopModel
 from tesseract.tui.board_demo.board_demo_nop_view import BoardDemoNopView
 from tesseract.tui.keyboard_control import KeyboardControl
-from tesseract.virtual_screen.textual_color import TextualColor
+from tesseract.virtual_screen.text_color import TextColor
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 
 
@@ -77,8 +77,8 @@ def test_board_demo_zero_dimensions_initial_model_draws_single_cell():
             ch, bg, fg = screen.get_cell(x, y)
             if (x, y) in expected_box:
                 assert ch == expected_box[(x, y)]
-                assert bg == TextualColor.BLACK
-                assert fg == TextualColor.WHITE
+                assert bg == TextColor.BLACK
+                assert fg == TextColor.WHITE
             else:
                 assert ch == " "
 

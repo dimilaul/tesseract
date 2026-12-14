@@ -10,7 +10,7 @@ from tesseract.board_command import BoardCommand
 class Puzzle15BoardModel(BoardModel):
     DEFAULT_NUMBER_OF_SHUFFLE_MOVES = 5
 
-    def __init__(self, size_x, size_y, size_z, size_t):
+    def __init__(self, size_x=2, size_y=2, size_z=2, size_t=2):
         super().__init__(size_x, size_y, size_z, size_t)
         self._number_of_shuffle_moves = self.DEFAULT_NUMBER_OF_SHUFFLE_MOVES
         self._set_initial_array_values()

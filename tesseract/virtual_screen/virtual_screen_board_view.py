@@ -7,7 +7,7 @@ from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.event_queue import ModelChangedEvent
 from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
-from tesseract.virtual_screen.textual_color import TextualColor
+from tesseract.virtual_screen.text_color import TextColor
 from tesseract.board_status import BoardStatus
 
 class VirtualScreenBoardView:
@@ -71,11 +71,11 @@ class VirtualScreenBoardView:
         return self._screen
 
     def _render_board(self):
-        bg: TextualColor = TextualColor.BLACK
+        bg: TextColor = TextColor.BLACK
         if self.get_board_model().get_status() == BoardStatus.ILLEGAL_MOVE:
-            bg = TextualColor.RED
+            bg = TextColor.RED
         elif self.get_board_model().get_status() == BoardStatus.SOLVED:
-            bg = TextualColor.GREEN
+            bg = TextColor.GREEN
         self._screen.clear(bg)
         self._render_board_frame()
         self._instructions_printout(self._is_flat())
@@ -163,41 +163,41 @@ class VirtualScreenBoardView:
                 if not (0 <= sx < screen_w):
                     continue
                 ch = self._grid_char(lx, ly, square_w, square_h, step_x, step_y)
-                self._screen.set_cell(sx, sy, ch, TextualColor.BLACK, TextualColor.WHITE)
+                self._screen.set_cell(sx, sy, ch, TextColor.BLACK, TextColor.WHITE)
 
 
     def _render_board_left_diagonal(self, square_x: int, square_y: int, square_corner_x: int, square_corner_y: int):
         for i in range(1, self._cell_left_diag_span + self._square_size()):
             diag_x = square_corner_x + i
             diag_y = square_corner_y - i
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '/', TextColor.BLACK, TextColor.GRAY)
 
         for i in range(1, self._cell_left_diag_span + self._square_size()):
             diag_x = square_corner_x + self._square_size() + i 
             diag_y = square_corner_y + self._square_size() - i - 1
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '/', TextColor.BLACK, TextColor.GRAY)
 
         for i in range(0, self._cell_left_diag_span):
             diag_x = square_corner_x + self._square_size() + i + 1
             diag_y = square_corner_y - i - 1
-            self._screen.set_cell(diag_x, diag_y, '/', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '/', TextColor.BLACK, TextColor.GRAY)
 
 
     def _render_board_right_diagonal(self, square_x: int, square_y: int, square_corner_x: int, square_corner_y: int):
         for i in range(1, self._cell_right_diag_span + self._square_size()):
             diag_x = square_corner_x - i - 1
             diag_y = square_corner_y + self._square_size() - i - 1
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextColor.BLACK, TextColor.GRAY)
 
         for i in range(1, self._cell_right_diag_span + self._square_size()):
             diag_x = square_corner_x + self._square_size() - i 
             diag_y = square_corner_y - i
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextColor.BLACK, TextColor.GRAY)
 
         for i in range(0, self._cell_right_diag_span):
             diag_x = square_corner_x - i - 1
             diag_y = square_corner_y - i - 1
-            self._screen.set_cell(diag_x, diag_y, '\\', TextualColor.BLACK, TextualColor.GRAY)
+            self._screen.set_cell(diag_x, diag_y, '\\', TextColor.BLACK, TextColor.GRAY)
 
     def _is_flat(self)->bool:
         return self._board_controller.is_flat()

@@ -3,7 +3,7 @@
 
 from enum import Enum
 
-class TextualColor(Enum):
+class TextColor(Enum):
     """
     Basic colors that are supported in Linux terminal emulator
     """

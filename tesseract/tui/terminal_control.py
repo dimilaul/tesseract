@@ -2,7 +2,7 @@
 # Copyright (c) 2026, Dimi Laul
 
 
-from tesseract.virtual_screen.textual_color import TextualColor
+from tesseract.virtual_screen.text_color import TextColor
 
 class TerminalControl:
     BOARD_TUI_HEIGHT = 12
@@ -28,41 +28,41 @@ class TerminalControl:
     TERMCOLOR_RESET = "\033[0m"
 
     _BG_COLOR_COMMANDS = {
-        TextualColor.BLACK: BG_BLACK,
-        TextualColor.GREEN: BG_GREEN,
-        TextualColor.CYAN: BG_CYAN,
-        TextualColor.GRAY: BG_CYAN,
-        TextualColor.RED: BG_RED,
-        TextualColor.WHITE: BG_WHITE,
-        TextualColor.ORANGE: BG_ORANGE,
+        TextColor.BLACK: BG_BLACK,
+        TextColor.GREEN: BG_GREEN,
+        TextColor.CYAN: BG_CYAN,
+        TextColor.GRAY: BG_CYAN,
+        TextColor.RED: BG_RED,
+        TextColor.WHITE: BG_WHITE,
+        TextColor.ORANGE: BG_ORANGE,
     }
 
     _FG_COLOR_COMMANDS = {
-        TextualColor.BLACK: FG_BLACK,
-        TextualColor.GREEN: FG_GREEN,
-        TextualColor.CYAN: FG_CYAN,
-        TextualColor.GRAY: FG_CYAN,
-        TextualColor.RED: FG_RED,
-        TextualColor.WHITE: FG_WHITE,
-        TextualColor.ORANGE: FG_ORANGE,
+        TextColor.BLACK: FG_BLACK,
+        TextColor.GREEN: FG_GREEN,
+        TextColor.CYAN: FG_CYAN,
+        TextColor.GRAY: FG_CYAN,
+        TextColor.RED: FG_RED,
+        TextColor.WHITE: FG_WHITE,
+        TextColor.ORANGE: FG_ORANGE,
     }
     
     def __init__(self):
         pass
     
-    def background_color_to_terminal_command(self, color: TextualColor)->str:
+    def background_color_to_terminal_command(self, color: TextColor)->str:
         return self._BG_COLOR_COMMANDS.get(color, "")
         
-    def foreground_color_to_terminal_command(self, color: TextualColor)->str:
+    def foreground_color_to_terminal_command(self, color: TextColor)->str:
         return self._FG_COLOR_COMMANDS.get(color, "")
 
-    def surround_in_background(self, a_str: str, color: TextualColor)->str:
+    def surround_in_background(self, a_str: str, color: TextColor)->str:
         cmd = self.background_color_to_terminal_command(color)
         if not cmd:
             return a_str
         return f"{cmd}{a_str}{self.BG_DEFAULT}"
 
-    def surround_in_foreground(self, a_str: str, color: TextualColor)->str:
+    def surround_in_foreground(self, a_str: str, color: TextColor)->str:
         cmd = self.foreground_color_to_terminal_command(color)
         if not cmd:
             return a_str
@@ -73,7 +73,7 @@ class TerminalControl:
             return ""
         return f"\033[{num_lines}A"
         
-    def get_header_line(self, height: int, background_color: TextualColor)->str:
+    def get_header_line(self, height: int, background_color: TextColor)->str:
         header_line = f"{self.raise_lines(height)}{self.background_color_to_terminal_command(background_color)}\r"
         return header_line
 

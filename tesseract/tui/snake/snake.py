@@ -15,7 +15,7 @@ from tesseract.virtual_screen.virtual_textual_screen import VirtualTextualScreen
 
 from tesseract.tui.keyboard_control import KeyboardControl
 
-from tesseract.virtual_screen.textual_color import TextualColor
+from tesseract.virtual_screen.text_color import TextColor
 
 class SnakeCell(Enum):
     EMPTY = 0
@@ -63,17 +63,17 @@ class SnakeView(VirtualScreenBoardView):
             self._shift_x = 10
 
     def _render_cell_value(self, screen_x, screen_y, value, x, y, z, t):
-        bg: TextualColor = TextualColor.BLACK
-        fg: TextualColor = TextualColor.WHITE
+        bg: TextColor = TextColor.BLACK
+        fg: TextColor = TextColor.WHITE
         symbol: str = " "
         if value == SnakeCell.HEAD.value:
-            fg = TextualColor.ORANGE
+            fg = TextColor.ORANGE
             symbol = "%"
         elif value == SnakeCell.TAIL.value:
-            fg = TextualColor.YELLOW
+            fg = TextColor.YELLOW
             symbol = "#"
         elif value == SnakeCell.FOOD.value:
-            fg = TextualColor.CYAN
+            fg = TextColor.CYAN
             symbol = "@"
         self._screen.set_cell(screen_x, screen_y, symbol, bg, fg)
         
