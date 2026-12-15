@@ -8,6 +8,7 @@ from enum import Enum
 from tesseract.board_model import BoardModel
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
+from tesseract.board_status import BoardStatus
 from tesseract.virtual_screen.virtual_screen_board_view import VirtualScreenBoardView
 
 from tesseract.tui.terminal_screen import TerminalScreenRenderer
@@ -51,8 +52,18 @@ class SnakeModel(BoardModel):
         pass
 
 
+
 class SnakeController(BoardController):
-    pass
+    def __init__(self, model: SnakeModel):
+        super().__init__(model)
+
+    def is_timer_legal(self):
+        return True
+
+    def timer(self)->bool:
+        self._report_lost()
+        return True
+
 
 class SnakeView(VirtualScreenBoardView):
     def __init__(self, board_controller, virtual_screen, cell_size = 1, cell_left_diag_span = 2, cell_right_diag_span = 1):
@@ -73,7 +84,7 @@ class SnakeView(VirtualScreenBoardView):
             fg = TextColor.YELLOW
             symbol = "#"
         elif value == SnakeCell.FOOD.value:
-            fg = TextColor.CYAN
+            fg = TextColor.GREEN
             symbol = "@"
         self._screen.set_cell(screen_x, screen_y, symbol, bg, fg)
         

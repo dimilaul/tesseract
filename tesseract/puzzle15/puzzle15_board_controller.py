@@ -12,32 +12,13 @@ class Puzzle15BoardController(BoardController):
 
     def should_flip_command(self)->bool:
         return self._to_flip
-        
-    def is_legal(self, board_cmd: BoardCommand)->bool:
-        if board_cmd in [BoardCommand.NOP,
-                         BoardCommand.SHUFFLE,
-                         BoardCommand.ORDER,
-                         BoardCommand.REVERSE_CONTROLS,
-                         BoardCommand.FLAT_VIEW,
-                         BoardCommand.INCREASE_SHUFFLE,
-                         BoardCommand.DECREASE_SHUFFLE
-                         ]:
-            return True
-        if board_cmd in [BoardCommand.MOVE_UP,
-                         BoardCommand.MOVE_DOWN,
-                         BoardCommand.MOVE_LEFT,
-                         BoardCommand.MOVE_RIGHT,
-                         BoardCommand.MOVE_UPSQ,
-                         BoardCommand.MOVE_DOWNSQ,
-                         BoardCommand.MOVE_LEFTSQ,
-                         BoardCommand.MOVE_RIGHTSQ,
-                         ]:
-            if self.should_flip_command():
-                board_cmd = self.flip_command(board_cmd)
-            return self._board_model.allowed_move(board_cmd)
-        
-        return False
 
+    def is_shuffle_command_legal(self, cmd):
+        return True
+
+    def is_move_legal(self, move: BoardCommand):
+        return self._board_model.allowed_move(move)
+ 
     def increase_shuffle(self):
         self._board_model.increase_shuffle_moves()
         return True

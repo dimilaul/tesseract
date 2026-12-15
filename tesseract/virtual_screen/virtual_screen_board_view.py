@@ -72,7 +72,7 @@ class VirtualScreenBoardView:
 
     def _render_board(self):
         bg: TextColor = TextColor.BLACK
-        if self.get_board_model().get_status() == BoardStatus.ILLEGAL_MOVE:
+        if self.get_board_model().get_status() in (BoardStatus.ILLEGAL_MOVE, BoardStatus.LOST):
             bg = TextColor.RED
         elif self.get_board_model().get_status() == BoardStatus.SOLVED:
             bg = TextColor.GREEN

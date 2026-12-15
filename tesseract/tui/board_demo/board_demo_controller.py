@@ -25,13 +25,11 @@ class BoardDemoController(BoardController):
             return 0
         return max((index + 1 for index, size in enumerate(sizes) if size != 1), default=0)
 
-    def is_legal(self, board_cmd: BoardCommand) -> bool:
-        if board_cmd == BoardCommand.PLUS_DIM:
+    def is_dimension_control_legal(self, cmd: BoardCommand):
+        if cmd == BoardCommand.PLUS_DIM:
             return self._dimension_count() < 4
-        if board_cmd == BoardCommand.MINUS_DIM:
+        if cmd == BoardCommand.MINUS_DIM:
             return self._dimension_count() > 0
-        if board_cmd == BoardCommand.FLAT_VIEW:
-            return True
         return False
 
     def process_command(self, board_cmd: BoardCommand) -> None:

@@ -5,7 +5,7 @@ import time
 
 from tesseract.board_status import BoardStatus
 from tesseract.board_model import BoardModel
-from tesseract.board_command import BoardCommand
+from tesseract.board_command import BoardCommand, BoardCommandSet
 from tesseract.event_queue import EventQueue, ModelChangedEvent
 
 class BoardController:
@@ -36,15 +36,7 @@ class BoardController:
         return False
 
     def _apply_command(self, board_cmd: BoardCommand)->bool:
-        if board_cmd in [BoardCommand.MOVE_UP,
-                         BoardCommand.MOVE_DOWN,
-                         BoardCommand.MOVE_LEFT,
-                         BoardCommand.MOVE_RIGHT,
-                         BoardCommand.MOVE_UPSQ,
-                         BoardCommand.MOVE_DOWNSQ,
-                         BoardCommand.MOVE_LEFTSQ,
-                         BoardCommand.MOVE_RIGHTSQ
-                         ]:
+        if board_cmd in BoardCommandSet.MOVES:
             if self.should_flip_command():
                 reverse_board_cmd = self.flip_command(board_cmd)
                 if not self._board_model.allowed_move(reverse_board_cmd):
@@ -52,15 +44,7 @@ class BoardController:
                     return True
                 board_cmd = reverse_board_cmd
 
-        if board_cmd in (BoardCommand.MOVE_LEFT,
-                         BoardCommand.MOVE_RIGHT,
-                         BoardCommand.MOVE_UP,
-                         BoardCommand.MOVE_DOWN,
-                         BoardCommand.MOVE_LEFTSQ,
-                         BoardCommand.MOVE_RIGHTSQ,
-                         BoardCommand.MOVE_UPSQ,
-                         BoardCommand.MOVE_DOWNSQ,
-                        ):
+        if board_cmd in BoardCommandSet.MOVES:
             return self.move(board_cmd)
         if board_cmd == BoardCommand.FLAT_VIEW:
             return self.reverse_flat_view()
@@ -91,14 +75,14 @@ class BoardController:
         self._board_model.set_status(BoardStatus.GAMEPLAY)
         self.emit_model_changed()
 
-    def _report_solved(self, board_cmd: BoardCommand)->None:
+    def _report_solved(self)->None:
         self._board_model.set_status(BoardStatus.SOLVED)
         self.emit_model_changed()
 
-    def _report_gameplay(self, board_cmd: BoardCommand)->None:
+    def _report_gameplay(self)->None:
         self._board_model.set_status(BoardStatus.GAMEPLAY)
 
-    def _report_lost(self, board_cmd: BoardCommand)->None:
+    def _report_lost(self)->None:
         self._board_model.set_status(BoardStatus.LOST)
     
     def process_command(self, board_cmd: BoardCommand)->None:
@@ -164,3 +148,36 @@ class BoardController:
         self._flat_view = not self._flat_view
         return True
 
+    def is_move_legal(self, move: BoardCommand)->bool:
+        return False
+
+    def is_timer_legal(self)->bool:
+        return False
+
+    def is_shuffle_command_legal(self, cmd: BoardCommand)->bool:
+        return False
+
+    def is_reverse_control_legal(self, cmd: BoardCommand)->bool:
+        return False
+
+    def is_dimension_control_legal(self, cmd: BoardCommand)->bool:
+        return False
+
+    def is_legal(self, cmd: BoardCommand)->bool:
+        if cmd == BoardCommand.NOP:
+            return False
+        if cmd in BoardCommandSet.MOVES:
+            if self.should_flip_command():
+                cmd = self.flip_command(cmd)
+            return self.is_move_legal(cmd)
+        if cmd in BoardCommandSet.SHUFFLES:
+            return self.is_shuffle_command_legal(cmd)
+        if cmd in BoardCommandSet.DIM_CONTROLS:
+            return self.is_dimension_control_legal(cmd)
+        if cmd == BoardCommand.REVERSE_CONTROLS:
+            return self.is_reverse_control_legal()
+        if cmd == BoardCommand.FLAT_VIEW:
+            return True
+        if cmd == BoardCommand.TIMER:
+            return self.is_timer_legal()
+        return False

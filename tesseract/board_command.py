@@ -22,3 +22,18 @@ class BoardCommand(Enum):
     DECREASE_SHUFFLE = 15
     PLUS_DIM = 16
     MINUS_DIM = 17
+
+class BoardCommandSet:
+    MOVES: list[BoardCommand] = [BoardCommand.MOVE_LEFT,
+                                         BoardCommand.MOVE_RIGHT,
+                                         BoardCommand.MOVE_UP,
+                                         BoardCommand.MOVE_DOWN,
+                                         BoardCommand.MOVE_LEFTSQ,
+                                         BoardCommand.MOVE_RIGHTSQ,
+                                         BoardCommand.MOVE_UPSQ,
+                                         BoardCommand.MOVE_DOWNSQ]
+    SHUFFLES: list[BoardCommand] = [BoardCommand.SHUFFLE,
+                                            BoardCommand.ORDER,
+                                            BoardCommand.INCREASE_SHUFFLE,
+                                            BoardCommand.DECREASE_SHUFFLE]
+    DIM_CONTROLS: list[BoardCommand] = [BoardCommand.PLUS_DIM, BoardCommand.MINUS_DIM]
