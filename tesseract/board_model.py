@@ -2,6 +2,7 @@
 # Copyright (c) 2026, Dimi Laul
 
 from tesseract.board_status import BoardStatus
+from tesseract.board_command import BoardCommand
 
 class BoardModel:
     """
@@ -78,3 +79,6 @@ class BoardModel:
             if self.are_neighbours(x0, y0, z0, t0, x, y, z, t):
                 neighbours.append(position)
         return neighbours
+
+    def allowed_move(self, move: BoardCommand)->bool:
+        return False

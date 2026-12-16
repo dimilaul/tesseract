@@ -14,4 +14,5 @@ class TextColor(Enum):
     RED = 4
     WHITE = 5
     ORANGE = 6
+    YELLOW = 7
 

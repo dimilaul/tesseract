@@ -57,3 +57,7 @@ class BoardDemoController(BoardController):
         sizes[dimension_count - 1] = 1
         self._board_model.set_dimensions(*sizes)
         return True
+
+    def should_flip_command(self)->bool:
+        return self._to_flip
+

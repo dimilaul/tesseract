@@ -16,7 +16,11 @@ class BoardController:
     def __init__(self, board_model: BoardModel):
         self._board_model = board_model
         self._flat_view = False
+        self._to_flip = False
         self._model_event_queue = EventQueue()
+
+    def should_flip_command(self)->bool:
+        return self._to_flip
 
     def is_flat(self)->bool:
         return self._flat_view
@@ -29,11 +33,6 @@ class BoardController:
 
     def emit_model_changed(self)->None:
         self._model_event_queue.emit(ModelChangedEvent(self._board_model))
-
-    def is_legal(self, board_cmd: BoardCommand)->bool:
-        if board_cmd == BoardCommand.NOP:
-            return True
-        return False
 
     def _apply_command(self, board_cmd: BoardCommand)->bool:
         if board_cmd in BoardCommandSet.MOVES:

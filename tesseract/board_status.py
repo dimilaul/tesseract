@@ -9,3 +9,4 @@ class BoardStatus(Enum):
     SOLVED = 2
     ILLEGAL_MOVE = 3
     LOST = 4
+    ATE = 5

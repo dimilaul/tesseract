@@ -16,6 +16,7 @@ class TerminalControl:
     BG_GRAY = "\033[48m"
     BG_WHITE = "\033[47m"
     BG_ORANGE = "\033[48;5;208m"
+    BG_YELLOW = "\033[48;5;226m"
     BG_DEFAULT = "\033[49m"
     FG_RED = "\033[31m"
     FG_GREEN = "\033[33m"
@@ -25,6 +26,7 @@ class TerminalControl:
     FG_BLACK = "\033[30m"
     FG_DEFAULT = "\033[39m"
     FG_ORANGE = "\033[38;5;208m"
+    FG_YELLOW = "\033[38;5;226m"
     TERMCOLOR_RESET = "\033[0m"
 
     _BG_COLOR_COMMANDS = {
@@ -35,6 +37,7 @@ class TerminalControl:
         TextColor.RED: BG_RED,
         TextColor.WHITE: BG_WHITE,
         TextColor.ORANGE: BG_ORANGE,
+        TextColor.YELLOW: BG_YELLOW,
     }
 
     _FG_COLOR_COMMANDS = {
@@ -45,6 +48,7 @@ class TerminalControl:
         TextColor.RED: FG_RED,
         TextColor.WHITE: FG_WHITE,
         TextColor.ORANGE: FG_ORANGE,
+        TextColor.YELLOW: FG_YELLOW,
     }
     
     def __init__(self):

@@ -8,10 +8,6 @@ from tesseract.puzzle15.puzzle15_board_model import Puzzle15BoardModel
 class Puzzle15BoardController(BoardController):
     def __init__(self, model: Puzzle15BoardModel):
         super().__init__(model)
-        self._to_flip = False
-
-    def should_flip_command(self)->bool:
-        return self._to_flip
 
     def is_shuffle_command_legal(self, cmd):
         return True
