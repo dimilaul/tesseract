@@ -80,7 +80,7 @@ class Puzzle15BoardModel(BoardModel):
         self._array[self._empty_cell_position] = self._array[new_empty_position]
         self._array[new_empty_position] = 16
         self._empty_cell_position = new_empty_position
-    
+
     def move_up(self)->None:
         x, y, z, t = self.position_to_coordinates(self._empty_cell_position)
         y += 1

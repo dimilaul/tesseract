@@ -33,20 +33,43 @@ class SnakeModel(BoardModel):
     def get_score(self)->int:
         return self._score
 
-    def move(self, move):
-        self._move = move
+    def set_move(self, move_cmd: BoardCommand)->None:
+        self._move = move_cmd
+
+    def move(self, move_cmd):
+        self._move = move_cmd
         head_position = self._snake_positions[-1]
         head_position_coords = self.position_to_coordinates(head_position)
         new_head_position_coords = list(head_position_coords)
 
-        if move == BoardCommand.MOVE_LEFT:
-            new_head_position_coords[0] -= 1
-            if new_head_position_coords[0] == -1:
-                new_head_position_coords[0] = self._size_x - 1
-        elif move == BoardCommand.MOVE_RIGHT:
-            new_head_position_coords[0] += 1
-            if new_head_position_coords[0] == self._size_x:
-                new_head_position_coords[0] = 0
+        coord_to_change: int = 0
+        positive_move: bool = True
+        size_in_dir: int = 0
+
+        if move_cmd in [BoardCommand.MOVE_LEFT, BoardCommand.MOVE_RIGHT]:
+            coord_to_change = 0
+            size_in_dir = self._size_x
+        elif move_cmd in [BoardCommand.MOVE_UP, BoardCommand.MOVE_DOWN]:
+            coord_to_change = 1
+            size_in_dir = self._size_y
+        elif move_cmd in [BoardCommand.MOVE_LEFTSQ, BoardCommand.MOVE_RIGHTSQ]:
+            coord_to_change = 2
+            size_in_dir = self._size_z
+        elif move_cmd in [BoardCommand.MOVE_UPSQ, BoardCommand.MOVE_DOWNSQ]:
+            coord_to_change = 3
+            size_in_dir = self._size_t
+
+        if move_cmd in [BoardCommand.MOVE_LEFT, BoardCommand.MOVE_UP, BoardCommand.MOVE_LEFTSQ, BoardCommand.MOVE_UPSQ]:
+            positive_move = False
+
+        if positive_move:
+            new_head_position_coords[coord_to_change] += 1
+            if new_head_position_coords[coord_to_change] == size_in_dir:
+                new_head_position_coords[coord_to_change] = 0
+        else:
+            new_head_position_coords[coord_to_change] -= 1
+            if new_head_position_coords[coord_to_change] == -1:
+                new_head_position_coords[coord_to_change] = size_in_dir - 1
 
         new_head_position = self.coordinates_to_position(*new_head_position_coords)
         self._snake_positions.append(new_head_position)
