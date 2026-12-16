@@ -38,7 +38,7 @@ class SnakeModel(BoardModel):
 
     def move(self, move_cmd):
         self._move = move_cmd
-        head_position = self._snake_positions[-1]
+        head_position = self._snake_positions[0]
         head_position_coords = self.position_to_coordinates(head_position)
         new_head_position_coords = list(head_position_coords)
 
@@ -72,14 +72,26 @@ class SnakeModel(BoardModel):
                 new_head_position_coords[coord_to_change] = size_in_dir - 1
 
         new_head_position = self.coordinates_to_position(*new_head_position_coords)
-        self._snake_positions.append(new_head_position)
         status = BoardStatus.GAMEPLAY
-        if self._ate(new_head_position):
-            status = BoardStatus.ATE
-        elif self._crashed(new_head_position):
+        if self._crashed(new_head_position):
             status = BoardStatus.LOST
-        self._array[head_position] = SnakeCell.TAIL.value
-        self._array[new_head_position] = SnakeCell.HEAD.value
+        else:
+            snake_length_to_move = len(self._snake_positions)
+            leaving_position = self._snake_positions[-1]
+            if self._ate(new_head_position):
+                status = BoardStatus.ATE
+                self._snake_positions.append(-1)
+            else:
+                status = BoardStatus.GAMEPLAY
+                snake_length_to_move -= 1
+            for i in range(snake_length_to_move):
+                self._snake_positions[i + 1] = self._snake_positions[i]
+            self._snake_positions[0] = new_head_position
+            self._array[new_head_position] = SnakeCell.HEAD.value
+            if status != BoardStatus.ATE:
+                self._array[leaving_position] = SnakeCell.EMPTY.value
+            if len(self._snake_positions) > 1:
+                self._array[head_position] = SnakeCell.TAIL.value
         self._status = self.report_status(status)
 
     def report_status(self, status: BoardStatus)->BoardStatus:

@@ -19,7 +19,7 @@ class Puzzle15View(VirtualScreenBoardView):
     def is_4d(self)->bool:
         return self.get_board_model().get_size_t() > 1 and self.get_board_model().get_size_z() > 1
 
-    def _instructions_printout(self, is_flat=False):
+    def _render_instructions(self, is_flat=False):
         self.print_on_screen(1,  1, TextColor.BLACK, TextColor.GREEN, "Use arrow keys.         ")
         self.print_on_screen(1,  2, TextColor.BLACK, TextColor.GREEN, "to move the pieces     ")
         self.print_on_screen(1,  3, TextColor.BLACK, TextColor.GREEN, "inside the square     ")

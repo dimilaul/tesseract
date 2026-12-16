@@ -78,7 +78,11 @@ class VirtualScreenBoardView:
             bg = TextColor.GREEN
         self._screen.clear(bg)
         self._render_board_frame()
-        self._instructions_printout(self._is_flat())
+        self._render_instructions(self._is_flat())
+        self._render_score()
+
+    def _render_score(self)->None:
+        pass
 
     def get_board_model(self)->BoardModel:
         return self._board_controller.get_board_model()
@@ -227,6 +231,6 @@ class VirtualScreenBoardView:
         # to be implemented in subclasses
         pass
 
-    def _instructions_printout(self, is_flat: bool)->None:
+    def _render_instructions(self, is_flat: bool)->None:
         # to be implemented in subclasses
         pass
