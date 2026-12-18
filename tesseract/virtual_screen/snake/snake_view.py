@@ -50,3 +50,14 @@ class SnakeView(VirtualScreenBoardView):
             fg = TextColor.GREEN
             symbol = "@"
         self._screen.set_cell(screen_x, screen_y, symbol, bg, fg)
+
+    def _render_instructions(self, is_flat):
+        if is_flat:
+            pass
+        else:
+            pass
+
+    def _render_score(self):
+        pass
+
+    

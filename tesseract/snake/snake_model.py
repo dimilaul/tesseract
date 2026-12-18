@@ -10,6 +10,9 @@ from tesseract.snake.snake_cell import SnakeCell
 
 
 class SnakeModel(BoardModel):
+    MIN_SPEED = 0
+    MAX_SPEED = 10
+
     def __init__(self, size_x: int, size_y: int, size_z: int, size_t: int):
         super().__init__(size_x, size_y, size_z, size_t)
         self.init(size_x, size_y, size_z, size_t)
@@ -22,6 +25,14 @@ class SnakeModel(BoardModel):
         self._move = BoardCommand.MOVE_RIGHT
         self._food_position = 0
         self._place_food()
+        self._finished_game = False
+        self._speed = 0
+
+    def set_speed(self, speed: int)->None:
+        self._speed = speed
+
+    def get_speed(self)->int:
+        return self._speed
 
     def _place_food(self)->None:
         non_snake_positions = [i for i in range(len(self._array)) if self._array[i] == SnakeCell.EMPTY.value]
@@ -40,7 +51,7 @@ class SnakeModel(BoardModel):
         self._move = move_cmd
 
     def move(self, move_cmd):
-        if self._status == BoardStatus.LOST:
+        if self._finished_game:
             return
         self._move = move_cmd
         head_position = self._snake_positions[0]
@@ -78,7 +89,7 @@ class SnakeModel(BoardModel):
 
         new_head_position = self.coordinates_to_position(*new_head_position_coords)
         status = BoardStatus.GAMEPLAY
-        if new_head_position in self._snake_positions:
+        if new_head_position in self._snake_positions[:-1]:
             self._crashed()
         else:
             leaving_position = self._snake_positions[-1]
@@ -92,23 +103,25 @@ class SnakeModel(BoardModel):
             if ate:
                 self._ate()
             else:
-                self._array[leaving_position] = SnakeCell.EMPTY.value
+                if new_head_position != leaving_position:
+                    self._array[leaving_position] = SnakeCell.EMPTY.value
                 self._snake_positions = self._snake_positions[:-1]
             if len(self._snake_positions) > 1:
                 self._array[head_position] = SnakeCell.TAIL.value
-        self.report_status(self._status)
+        self.report_status()
 
-    def report_status(self, status: BoardStatus)->BoardStatus:
-        # TODO: emit
-        return status
+    def report_status(self)->None:
+        if self._status in [BoardStatus.SOLVED, BoardStatus.LOST]:
+            self._finished_game = True
+        # TODO if needed
 
     def _ate(self)->None:
-        self._score += 1
+        self._score += self._speed
         self._status = BoardStatus.ATE
         self._place_food()
 
 
-    def _crashed(self, new_head_position: int)->bool:
+    def _crashed(self)->bool:
         self._status = BoardStatus.LOST
         self.report_status()
 
@@ -118,4 +131,5 @@ class SnakeModel(BoardModel):
         return self._move
 
     def allowed_move(self, move: BoardCommand):
+        # TODO: if needed
         return False

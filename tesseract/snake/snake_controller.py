@@ -27,8 +27,6 @@ class SnakeController(BoardController):
         return True
 
     def timer(self)->bool:
-        if self.get_board_model().get_status() in (BoardStatus.SOLVED, BoardStatus.LOST):
-            return
         move = self._next_move
         if not self._board_model.allowed_move(move):
             move = self._board_model.get_move()
