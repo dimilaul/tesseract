@@ -59,21 +59,22 @@ class SnakeView(VirtualScreenBoardView):
             self.print_on_screen(1,  8, TextColor.BLACK, TextColor.GREEN, "to square")
 
             if is_flat:
-                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "     W                  ")
-                self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, "                        ")
-                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, " A       D              ")
-                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "                        ")
-                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, "     S                  ")
+                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "     W     ")
+                self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, "           ")
+                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, " A       D ")
+                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "           ")
+                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, "     S     ")
             else:
-                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "A    W       ")
+                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "A    W     ")
                 self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, " \\  /       ")
-                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, "  \\/       ")
-                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "  /\\      ")
-                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, " /  \\    ")
-                self.print_on_screen(1, 17, TextColor.BLACK, TextColor.GREEN, "S    D  ")
+                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, "  \\/        ")
+                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "  /\\        ")
+                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, " /  \\       ")
+                self.print_on_screen(1, 17, TextColor.BLACK, TextColor.GREEN, "S    D     ")
 
 
     def _render_score(self):
-        pass
+        score_string = f"{self.get_board_model().get_score():04d}"
+        self.print_on_screen(60, 1, TextColor.BLACK, TextColor.CYAN, score_string)
 
     

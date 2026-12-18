@@ -26,7 +26,7 @@ class SnakeModel(BoardModel):
         self._food_position = 0
         self._place_food()
         self._finished_game = False
-        self._speed = 0
+        self._speed = 1
 
     def set_speed(self, speed: int)->None:
         self._speed = speed
