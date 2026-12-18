@@ -16,9 +16,6 @@ class Puzzle15View(VirtualScreenBoardView):
         if not self.is_4d():
             self._shift_x = 13
 
-    def is_4d(self)->bool:
-        return self.get_board_model().get_size_t() > 1 and self.get_board_model().get_size_z() > 1
-
     def _render_instructions(self, is_flat=False):
         self.print_on_screen(1,  1, TextColor.BLACK, TextColor.GREEN, "Use arrow keys.         ")
         self.print_on_screen(1,  2, TextColor.BLACK, TextColor.GREEN, "to move the pieces     ")
@@ -37,9 +34,9 @@ class Puzzle15View(VirtualScreenBoardView):
             if is_flat:
                 self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "     W                  ")
                 self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, "                        ")
-                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, " A       S              ")
+                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, " A       D              ")
                 self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "                        ")
-                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, "     D                  ")
+                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, "     S                  ")
                 self.print_on_screen(1, 17, TextColor.BLACK, TextColor.GREEN, "                        ")
 
             else:

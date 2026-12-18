@@ -234,3 +234,6 @@ class VirtualScreenBoardView:
     def _render_instructions(self, is_flat: bool)->None:
         # to be implemented in subclasses
         pass
+
+    def is_4d(self)->bool:
+        return self.get_board_model().get_size_t() > 1 and self.get_board_model().get_size_z() > 1

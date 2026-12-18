@@ -52,10 +52,26 @@ class SnakeView(VirtualScreenBoardView):
         self._screen.set_cell(screen_x, screen_y, symbol, bg, fg)
 
     def _render_instructions(self, is_flat):
-        if is_flat:
-            pass
-        else:
-            pass
+        if self.is_4d():
+            self.print_on_screen(1,  5, TextColor.BLACK, TextColor.GREEN, "Use WASD keys")
+            self.print_on_screen(1,  6, TextColor.BLACK, TextColor.GREEN, "to move the pieces")
+            self.print_on_screen(1,  7, TextColor.BLACK, TextColor.GREEN, "from square")
+            self.print_on_screen(1,  8, TextColor.BLACK, TextColor.GREEN, "to square")
+
+            if is_flat:
+                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "     W                  ")
+                self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, "                        ")
+                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, " A       D              ")
+                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "                        ")
+                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, "     S                  ")
+            else:
+                self.print_on_screen(1, 12, TextColor.BLACK, TextColor.GREEN, "A    W       ")
+                self.print_on_screen(1, 13, TextColor.BLACK, TextColor.GREEN, " \\  /       ")
+                self.print_on_screen(1, 14, TextColor.BLACK, TextColor.GREEN, "  \\/       ")
+                self.print_on_screen(1, 15, TextColor.BLACK, TextColor.GREEN, "  /\\      ")
+                self.print_on_screen(1, 16, TextColor.BLACK, TextColor.GREEN, " /  \\    ")
+                self.print_on_screen(1, 17, TextColor.BLACK, TextColor.GREEN, "S    D  ")
+
 
     def _render_score(self):
         pass
