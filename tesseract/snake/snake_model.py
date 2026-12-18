@@ -34,6 +34,9 @@ class SnakeModel(BoardModel):
     def get_speed(self)->int:
         return self._speed
 
+    def is_game_finished(self)->bool:
+        return self._finished_game
+
     def _place_food(self)->None:
         non_snake_positions = [i for i in range(len(self._array)) if self._array[i] == SnakeCell.EMPTY.value]
         if not non_snake_positions:
