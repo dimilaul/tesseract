@@ -63,6 +63,12 @@ class BoardController:
             return self.shuffle()
         if board_cmd == BoardCommand.ORDER:
             return self.order()
+        if board_cmd == BoardCommand.RESTART:
+            return self.restart()
+        if board_cmd == BoardCommand.FASTER:
+            return self.faster()
+        if board_cmd == BoardCommand.SLOWER:
+            return self.slower()
         if board_cmd == BoardCommand.NOP:
             return False
         return False
@@ -147,6 +153,15 @@ class BoardController:
         self._flat_view = not self._flat_view
         return True
 
+    def restart(self)->bool:
+        return False
+
+    def faster(self)->bool:
+        return False
+
+    def slower(self)->bool:
+        return False
+
     def is_move_legal(self, move: BoardCommand)->bool:
         return False
 
@@ -160,6 +175,12 @@ class BoardController:
         return False
 
     def is_dimension_control_legal(self, cmd: BoardCommand)->bool:
+        return False
+
+    def is_restart_legal(self)->bool:
+        return False
+
+    def is_speed_control_command_legal(self, cmd: BoardCommand)->bool:
         return False
 
     def is_legal(self, cmd: BoardCommand)->bool:
@@ -179,4 +200,8 @@ class BoardController:
             return True
         if cmd == BoardCommand.TIMER:
             return self.is_timer_legal()
+        if cmd == BoardCommand.RESTART:
+            return self.is_restart_legal()
+        if cmd in BoardCommandSet.SPEED_CONTROLS:
+            return self.is_speed_control_command_legal(cmd)
         return False

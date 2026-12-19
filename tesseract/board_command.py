@@ -22,6 +22,9 @@ class BoardCommand(Enum):
     DECREASE_SHUFFLE = 15
     PLUS_DIM = 16
     MINUS_DIM = 17
+    RESTART = 18
+    FASTER = 19
+    SLOWER = 20
 
 class BoardCommandSet:
     MOVES: list[BoardCommand] = [BoardCommand.MOVE_LEFT,
@@ -37,3 +40,4 @@ class BoardCommandSet:
                                             BoardCommand.INCREASE_SHUFFLE,
                                             BoardCommand.DECREASE_SHUFFLE]
     DIM_CONTROLS: list[BoardCommand] = [BoardCommand.PLUS_DIM, BoardCommand.MINUS_DIM]
+    SPEED_CONTROLS: list[BoardCommand] = [BoardCommand.FASTER, BoardCommand.SLOWER]

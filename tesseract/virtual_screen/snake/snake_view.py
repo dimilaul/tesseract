@@ -73,8 +73,11 @@ class SnakeView(VirtualScreenBoardView):
                 self.print_on_screen(1, 17, TextColor.BLACK, TextColor.GREEN, "S    D     ")
 
 
-    def _render_score(self):
-        score_string = f"{self.get_board_model().get_score():04d}"
+    def _render_speed_and_score(self):
+        score_string = f"SCORE {self.get_board_model().get_score():05d}"
         self.print_on_screen(60, 1, TextColor.BLACK, TextColor.CYAN, score_string)
+
+        speed_string = f"SPEED    {self.get_board_model().get_speed():02d}"
+        self.print_on_screen(60, 3, TextColor.BLACK, TextColor.CYAN, speed_string)
 
     

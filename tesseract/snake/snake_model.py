@@ -10,8 +10,7 @@ from tesseract.snake.snake_cell import SnakeCell
 
 
 class SnakeModel(BoardModel):
-    MIN_SPEED = 0
-    MAX_SPEED = 10
+    MAX_SPEED = 40
 
     def __init__(self, size_x: int, size_y: int, size_z: int, size_t: int):
         super().__init__(size_x, size_y, size_z, size_t)

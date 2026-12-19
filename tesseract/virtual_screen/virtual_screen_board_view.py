@@ -79,9 +79,9 @@ class VirtualScreenBoardView:
         self._screen.clear(bg)
         self._render_board_frame()
         self._render_instructions(self._is_flat())
-        self._render_score()
+        self._render_speed_and_score()
 
-    def _render_score(self)->None:
+    def _render_speed_and_score(self)->None:
         pass
 
     def get_board_model(self)->BoardModel:

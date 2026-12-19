@@ -36,12 +36,13 @@ class SnakeController(BoardController):
             return False
         return True
 
-    def is_shuffle_command_legal(self, cmd: BoardCommand)->bool:
-        if cmd == BoardCommand.SHUFFLE:
-            return self._board_model.is_game_finished()
-        if cmd == BoardCommand.INCREASE_SHUFFLE:
-            return self._board_model.get_speed() < 40
-        if cmd == BoardCommand.DECREASE_SHUFFLE:
+    def is_restart_legal(self)->bool:
+        return self._board_model.is_game_finished()
+    
+    def is_speed_control_command_legal(self, cmd: BoardCommand)->bool:
+        if cmd == BoardCommand.FASTER:
+            return self._board_model.get_speed() < SnakeModel.MAX_SPEED
+        if cmd == BoardCommand.SLOWER:
             return self._board_model.get_speed() > 0
         return False
             
@@ -63,12 +64,13 @@ class SnakeController(BoardController):
             return 5.0 / self._board_model.get_speed()
         return 100.0
 
-    #TODO: make a special command set and translation from keyboard input
-    def shuffle(self):
-        pass
+    def restart(self)->bool:
+        return False
 
-    def increase_shuffle(self):
-        pass
+    def faster(self)->bool:
+        self._board_model.set_speed(self._board_model.get_speed() + 1)
+        return True
 
-    def decrease_shuffle(self):
-        pass
+    def slower(self)->bool:
+        self._board_model.set_speed(self._board_model.get_speed() - 1)
+        return True

@@ -8,8 +8,8 @@ import tty
 from tesseract.board_command import BoardCommand
 
 class KeyboardControl:
-    def __init__(self):
-        pass
+    def __init__(self, to_shuffle=False):
+        self._to_shuffle = to_shuffle
         
 
     def getch(self):
@@ -42,7 +42,10 @@ class KeyboardControl:
         elif inp in (ord('a'), ord('A')):
             cmd = BoardCommand.MOVE_LEFTSQ
         elif inp == 10 or inp == ord(' '):
-            cmd = BoardCommand.SHUFFLE
+            if self._to_shuffle:
+                cmd = BoardCommand.SHUFFLE
+            else:
+                cmd = BoardCommand.RESTART
         elif inp in (ord('o'), ord('O')):
             cmd = BoardCommand.ORDER
         elif inp in (ord('r'), ord('R')):
@@ -52,9 +55,15 @@ class KeyboardControl:
         elif inp in (ord('f'), ord('F')):
             cmd = BoardCommand.FLAT_VIEW
         elif inp == ord('+'):
-            cmd = BoardCommand.INCREASE_SHUFFLE
+            if self._to_shuffle:
+                cmd = BoardCommand.INCREASE_SHUFFLE
+            else:
+                cmd = BoardCommand.FASTER
         elif inp == ord('-'):
-            cmd = BoardCommand.DECREASE_SHUFFLE
+            if self._to_shuffle:
+                cmd = BoardCommand.DECREASE_SHUFFLE
+            else:
+                cmd = BoardCommand.SLOWER
         elif inp in (ord('p'), ord('P')):
             cmd = BoardCommand.PLUS_DIM
         elif inp in (ord('m'), ord('M')):

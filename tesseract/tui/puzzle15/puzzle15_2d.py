@@ -13,7 +13,7 @@ def main():
     _ = TerminalScreenRenderer(puzzle15.get_screen())
     puzzle15.render_view()
     
-    keyboard_control = KeyboardControl()
+    keyboard_control = KeyboardControl(to_shuffle=True)
     while True:
         cmd = keyboard_control.get_next_command_from_input()
         if cmd != BoardCommand.NOP:
