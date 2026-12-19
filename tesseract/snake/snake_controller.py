@@ -34,6 +34,20 @@ class SnakeController(BoardController):
             return False
         if move in [BoardCommand.MOVE_LEFT, BoardCommand.MOVE_RIGHT] and self.get_board_model().get_size_x() < 2:
             return False
+        
+        prev_move = self._board_model.get_move()
+        #directly opposite move is not allowed
+        if move == BoardCommand.MOVE_LEFT and prev_move == BoardCommand.MOVE_RIGHT or \
+            move == BoardCommand.MOVE_RIGHT and prev_move == BoardCommand.MOVE_LEFT or \
+            move == BoardCommand.MOVE_UP and prev_move == BoardCommand.MOVE_DOWN or \
+            move == BoardCommand.MOVE_DOWN and prev_move == BoardCommand.MOVE_UP or \
+            move == BoardCommand.MOVE_LEFTSQ and prev_move == BoardCommand.MOVE_RIGHTSQ or \
+            move == BoardCommand.MOVE_RIGHTSQ and prev_move == BoardCommand.MOVE_LEFTSQ or \
+            move == BoardCommand.MOVE_UPSQ and prev_move == BoardCommand.MOVE_RIGHTSQ or \
+            move == BoardCommand.MOVE_DOWNSQ and prev_move == BoardCommand.MOVE_UPSQ:
+
+            return False
+        
         return True
 
     def is_restart_legal(self)->bool:
@@ -65,7 +79,9 @@ class SnakeController(BoardController):
         return 100.0
 
     def restart(self)->bool:
-        return False
+        self._model = SnakeModel(self._board_model.get_size_x(), self._board_model.get_size_y(), self._board_model.get_size_z(), self._board_model._size_t())
+        return True
+
 
     def faster(self)->bool:
         self._board_model.set_speed(self._board_model.get_speed() + 1)
