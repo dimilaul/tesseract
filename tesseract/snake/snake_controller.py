@@ -6,7 +6,6 @@ from threading import Timer
 from tesseract.board_controller import BoardController
 from tesseract.board_command import BoardCommand
 from tesseract.snake.snake_model import SnakeModel
-from tesseract.board_status import BoardStatus
 
 
 class SnakeController(BoardController):
@@ -23,9 +22,12 @@ class SnakeController(BoardController):
         self._move_timer.daemon = True
         self._move_timer.start()
 
-    def is_move_legal(self, move):
+    def start(self):
         if self._move_timer is None or not self._move_timer.is_alive():
             self._start_move_timer()
+
+    def is_move_legal(self, move):
+        self.start()
         if move in [BoardCommand.MOVE_UPSQ, BoardCommand.MOVE_DOWNSQ] and self.get_board_model().get_size_t() < 2:
             return False
         if move in [BoardCommand.MOVE_LEFTSQ, BoardCommand.MOVE_RIGHTSQ] and self.get_board_model().get_size_z() < 2:
@@ -43,7 +45,7 @@ class SnakeController(BoardController):
             move == BoardCommand.MOVE_DOWN and prev_move == BoardCommand.MOVE_UP or \
             move == BoardCommand.MOVE_LEFTSQ and prev_move == BoardCommand.MOVE_RIGHTSQ or \
             move == BoardCommand.MOVE_RIGHTSQ and prev_move == BoardCommand.MOVE_LEFTSQ or \
-            move == BoardCommand.MOVE_UPSQ and prev_move == BoardCommand.MOVE_RIGHTSQ or \
+            move == BoardCommand.MOVE_UPSQ and prev_move == BoardCommand.MOVE_DOWNSQ or \
             move == BoardCommand.MOVE_DOWNSQ and prev_move == BoardCommand.MOVE_UPSQ:
 
             return False
@@ -79,7 +81,12 @@ class SnakeController(BoardController):
         return 100.0
 
     def restart(self)->bool:
-        self._model = SnakeModel(self._board_model.get_size_x(), self._board_model.get_size_y(), self._board_model.get_size_z(), self._board_model._size_t())
+        self._board_model.init(
+            self._board_model.get_size_x(),
+            self._board_model.get_size_y(),
+            self._board_model.get_size_z(),
+            self._board_model.get_size_t(),
+        )
         return True
 
 

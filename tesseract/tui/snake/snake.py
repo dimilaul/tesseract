@@ -38,6 +38,7 @@ class SnakeTui:
         self._view.render()
 
     def run(self):
+        self._controller.start()
         keyboard_control = KeyboardControl()
         while True:
             cmd = keyboard_control.get_next_command_from_input()

@@ -41,13 +41,13 @@ class SnakeView(VirtualScreenBoardView):
         fg: TextColor = TextColor.WHITE
         symbol: str = " "
         if value == SnakeCell.HEAD.value:
-            fg = TextColor.YELLOW
+            fg = TextColor.ORANGE
             symbol = "%"
         elif value == SnakeCell.TAIL.value:
             fg = TextColor.ORANGE
             symbol = "#"
         elif value == SnakeCell.FOOD.value:
-            fg = TextColor.GREEN
+            fg = TextColor.YELLOW
             symbol = "@"
         self._screen.set_cell(screen_x, screen_y, symbol, bg, fg)
 

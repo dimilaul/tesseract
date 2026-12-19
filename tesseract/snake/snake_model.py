@@ -17,6 +17,8 @@ class SnakeModel(BoardModel):
         self.init(size_x, size_y, size_z, size_t)
 
     def init(self, size_x: int, size_y: int, size_z: int, size_t: int):
+        self._initialize_array()
+        self._status = BoardStatus.INITIAL
         self._snake_positions = [0]
         if self._array:
             self._array[0] = SnakeCell.HEAD.value
@@ -25,7 +27,7 @@ class SnakeModel(BoardModel):
         self._food_position = 0
         self._place_food()
         self._finished_game = False
-        self._speed = 1
+        self._speed = 6
 
     def set_speed(self, speed: int)->None:
         self._speed = speed
