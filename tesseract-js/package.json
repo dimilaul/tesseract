@@ -1,0 +1,11 @@
+{
+  "name": "tesseract-js",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "puzzle15": "node tui/puzzle15/puzzle15_4d.js",
+    "puzzle15-2d": "node tui/puzzle15/puzzle15_2d.js",
+    "snake": "node tui/snake/snake.js"
+  }
+}

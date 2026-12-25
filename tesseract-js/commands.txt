@@ -1,0 +1,34 @@
+Commands to run tesseract-js apps
+=================================
+
+From the repository root (/Users/mymac/tesseract):
+
+  # Puzzle15 (4D)
+  node tesseract-js/tui/puzzle15/puzzle15_4d.js
+  npm --prefix tesseract-js run puzzle15
+
+  # Puzzle15 (2D)
+  node tesseract-js/tui/puzzle15/puzzle15_2d.js
+  npm --prefix tesseract-js run puzzle15-2d
+
+  # Snake (pass 0 to 4 board dimensions: x y z t)
+  node tesseract-js/tui/snake/snake.js 10 10
+  node tesseract-js/tui/snake/snake.js 5 5 2 2
+  npm --prefix tesseract-js run snake -- 10 10
+  npm --prefix tesseract-js run snake -- 5 5 2 2
+
+From inside tesseract-js/:
+
+  # Puzzle15 (4D)
+  node tui/puzzle15/puzzle15_4d.js
+  npm run puzzle15
+
+  # Puzzle15 (2D)
+  node tui/puzzle15/puzzle15_2d.js
+  npm run puzzle15-2d
+
+  # Snake
+  node tui/snake/snake.js 10 10
+  node tui/snake/snake.js 5 5 2 2
+  npm run snake -- 10 10
+  npm run snake -- 5 5 2 2
