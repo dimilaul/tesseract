@@ -42,7 +42,7 @@ class SnakeModel(BoardModel):
         non_snake_positions = [i for i in range(len(self._array)) if self._array[i] == SnakeCell.EMPTY.value]
         if not non_snake_positions:
             self._status = BoardStatus.SOLVED
-            self.report_status()
+            self._finished_game = True
             return
         self._food_position = random.choice(non_snake_positions)
         self._array[self._food_position] = SnakeCell.FOOD.value
@@ -112,12 +112,6 @@ class SnakeModel(BoardModel):
                 self._snake_positions = self._snake_positions[:-1]
             if len(self._snake_positions) > 1:
                 self._array[head_position] = SnakeCell.TAIL.value
-        self.report_status()
-
-    def report_status(self)->None:
-        if self._status in [BoardStatus.SOLVED, BoardStatus.LOST]:
-            self._finished_game = True
-        # TODO if needed
 
     def _ate(self)->None:
         self._score += self._speed
@@ -127,13 +121,8 @@ class SnakeModel(BoardModel):
 
     def _crashed(self)->bool:
         self._status = BoardStatus.LOST
-        self.report_status()
-
-        
+        self._finished_game = True
 
     def get_move(self)->BoardCommand:
         return self._move
 
-    def allowed_move(self, move: BoardCommand):
-        # TODO: if needed
-        return False
