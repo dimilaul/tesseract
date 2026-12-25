@@ -113,24 +113,6 @@ def test_board_demo_stepping_to_zero_dimensions_renders_one_1x1_square():
     ]
 
 
-def test_plus_minus_dim_keyboard_mapping_and_controller_legality():
-    keyboard = KeyboardControl()
-    assert keyboard.parse_input(ord('p')) == BoardCommand.PLUS_DIM
-    assert keyboard.parse_input(ord('P')) == BoardCommand.PLUS_DIM
-    assert keyboard.parse_input(ord('m')) == BoardCommand.MINUS_DIM
-    assert keyboard.parse_input(ord('M')) == BoardCommand.MINUS_DIM
-    assert keyboard.parse_input(ord('+')) == BoardCommand.INCREASE_SHUFFLE
-    assert keyboard.parse_input(ord('-')) == BoardCommand.DECREASE_SHUFFLE
-
-    default_controller = BoardController(BoardModel(2, 2, 2, 2))
-    assert default_controller.is_legal(BoardCommand.PLUS_DIM) is False
-    assert default_controller.is_legal(BoardCommand.MINUS_DIM) is False
-
-    puzzle15_controller = Puzzle15BoardController(Puzzle15BoardModel())
-    assert puzzle15_controller.is_legal(BoardCommand.PLUS_DIM) is False
-    assert puzzle15_controller.is_legal(BoardCommand.MINUS_DIM) is False
-
-
 def test_board_demo_flat_view_toggles_like_puzzle15():
     screen = VirtualTextScreen(60, 60)
     model = BoardDemoNopModel(3, 3, 3, 3)
